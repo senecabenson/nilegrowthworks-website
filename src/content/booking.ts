@@ -9,6 +9,8 @@
  *               for the visitor to send.
  * bookingUrl    The Cal.com booking link. Cal.com asks the intake questions, takes
  *               payment and checks the calendars. Empty = no live button.
+ * videoUrl      Short video on why the setup questions matter. Empty = marked spot in
+ *               preview, nothing at all once live.
  *
  * These values ship to the browser. Never put a secret key here.
  */
@@ -20,6 +22,7 @@ export const booking: {
   sessionLength: string
   formEndpoint: string
   bookingUrl: string
+  videoUrl: string
   privacyUpdated: string
 } = {
   preview: true,
@@ -29,6 +32,7 @@ export const booking: {
   sessionLength: '60 to 90 minutes',
   formEndpoint: '',
   bookingUrl: '',
+  videoUrl: '',
   privacyUpdated: 'December 26, 2026',
 }
 
@@ -46,40 +50,64 @@ export const bookPage = {
   eyebrow: 'REVENUE LEAK DIAGNOSTIC · SAN DIEGO',
   title: 'Book your',
   titleAccent: 'Revenue Leak Diagnostic.',
-  intro: `One live session, ${booking.sessionLength}. You leave knowing where your service business loses revenue, what each leak costs, and which one to fix first. A written report follows in about a week.`,
+  intro: 'Find out where your service business loses revenue, what each leak costs, and which one to fix first. You get a live discovery call, an audit of your real numbers, and a written report.',
   steps: [
     {
       number: '01',
-      title: 'Pick a time',
-      body: 'Choose an open slot on our calendar and answer a few short questions about your business.',
+      title: 'Pick a time and pay',
+      body: `Choose an open slot and pay ${booking.priceLabel} online. That covers the call, the audit and the report.`,
     },
     {
       number: '02',
-      title: 'Pay to hold it',
-      body: `You pay ${booking.priceLabel} online when you book. Your confirmation arrives by email.`,
+      title: 'Answer the setup questions',
+      body: 'Tell us which systems you use and where your numbers live. The better your answers, the sharper your audit.',
     },
     {
       number: '03',
-      title: 'Walk through it live',
-      body: 'We follow one lead from the first call to the repeat visit and mark every place it drops.',
+      title: 'Walk us through it live',
+      body: `The discovery call runs ${booking.sessionLength}. We follow one lead from first contact to repeat visit, and agree on what we need to see.`,
     },
     {
       number: '04',
+      title: 'We run the audit',
+      body: 'After the call, we go through your numbers and price each leak. This starts once we have access to what we agreed on.',
+    },
+    {
+      number: '05',
       title: 'Read your report',
       body: 'The leaks, the cost of each one, and a fix list in order. Yours to keep.',
     },
   ],
+  intake: {
+    eyebrow: 'BEFORE THE CALL',
+    title: 'What we ask, and why.',
+    titleAccent: 'and why.',
+    description:
+      'We ask these when you book. A leak hides in the gap between two systems, so we need to know where each piece lives. "Nowhere" and "in my head" are good answers too.',
+    questions: [
+      { ask: 'How do new customers reach you?', why: 'Phone, website, ads, referrals or walk-ins. Each door leaks in its own way.' },
+      { ask: 'Where do you track leads and customers?', why: 'A CRM, a spreadsheet, a notebook, or nowhere yet.' },
+      { ask: 'Where does your calendar live?', why: 'It shows how many leads turn into booked work.' },
+      { ask: 'What phone system do you use, and does it log missed calls?', why: 'Missed calls are the first leak we price.' },
+      { ask: 'How do you send invoices and take payments?', why: 'It shows what a customer is worth, and who comes back.' },
+      { ask: 'Who replies to new leads, and how fast?', why: 'A rough guess is fine. We check it against the data.' },
+      { ask: 'Which of these are you able to share with us?', why: 'View-only access or an export works.' },
+    ],
+    safety:
+      'Please leave passwords out of the form. If we need access, we show you how to give view-only access on the call.',
+    videoTitle: 'Watch first: why these questions matter',
+  },
   faq: [
     {
       question: 'What happens after I book?',
       answer:
-        'You get a confirmation by email with the time and the link to join. We read your answers before the session, so we start with your business and not with introductions. You pay when you book, which holds your spot and keeps the full time for you.',
+        'You get a confirmation by email with the time of your discovery call. We read your setup answers first, so the call starts with your business and not with introductions. On the call we agree on which records we need. The audit starts once we have them, and your written report follows.',
     },
     {
       question: 'How much does the Revenue Leak Diagnostic cost?',
       answer: `The Revenue Leak Diagnostic costs ${booking.priceLabel}. ${
         isFlatPrice
-          ? 'That covers the live session and the written report.'
+          ? 'That covers the discovery call, the audit and the written report.'
           : 'The size of your business and the number of systems we review set the exact price, and you see it before you pay.'
       } If you move into a Full Engagement afterward, the fee is credited toward your setup. If you stop after the report, you owe nothing more.`,
     },
@@ -89,9 +117,9 @@ export const bookPage = {
         'No. It is a paid audit with a written deliverable. A free call usually ends in a pitch. This ends in a report you own, with the leaks listed, a cost beside each one, and the order we would fix them in. You use it with us, with someone else, or on your own.',
     },
     {
-      question: 'What do I need to bring?',
+      question: 'What access do you need to run the audit?',
       answer:
-        'Rough numbers are enough. Your average sale, how many calls or messages you miss in a normal week, how long it takes your team to reply, and how often customers come back. It helps to have your phone log, calendar and customer list open during the session. No logins needed before we talk.',
+        'Usually your lead list or CRM, your calendar, your phone log and your sales records. View-only access or an exported file is enough, and we never ask for your password. If something is missing, we tell you on the call what the audit will not be able to show, so there are no surprises in the report.',
     },
     {
       question: 'Who runs the session?',

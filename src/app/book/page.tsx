@@ -106,13 +106,59 @@ export default function BookPage() {
         </div>
       </section>
 
+      {/* Setup questions and the video that explains them */}
+      <section className="py-16 md:py-28 bg-navy-deep">
+        <div className="container-x">
+          <SectionHeading
+            eyebrow={bookPage.intake.eyebrow}
+            title={bookPage.intake.title}
+            titleAccent={bookPage.intake.titleAccent}
+            description={bookPage.intake.description}
+            className="mb-12"
+          />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+            <dl className="lg:col-span-7">
+              {bookPage.intake.questions.map((q) => (
+                <div key={q.ask} className="border-t border-mist/10 py-5">
+                  <dt className="text-lg font-semibold text-mist">{q.ask}</dt>
+                  <dd className="mt-1 text-base text-fog leading-relaxed">{q.why}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="lg:col-span-5 space-y-6">
+              {(booking.videoUrl || booking.preview) && (
+                <div>
+                  <h3 className="font-display text-xl text-mist">{bookPage.intake.videoTitle}</h3>
+                  {booking.videoUrl ? (
+                    <video
+                      controls
+                      preload="none"
+                      src={booking.videoUrl}
+                      aria-label={bookPage.intake.videoTitle}
+                      className="mt-4 w-full aspect-video bg-ink"
+                    />
+                  ) : (
+                    <p className="mt-4 flex aspect-video items-center justify-center border border-dashed border-teal/60 bg-teal/10 p-6 text-center text-sm text-mist">
+                      Placeholder. Your short video goes here.
+                    </p>
+                  )}
+                </div>
+              )}
+              <p className="border-l-2 border-ember pl-5 text-base text-fog leading-relaxed">
+                {bookPage.intake.safety}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* What's in it, and who it's for */}
       <section className="py-16 md:py-28 bg-ink">
         <div className="container-x">
           <RevealOnScroll>
             <SectionHeading
               eyebrow="WHAT YOU GET"
-              title="A session, a report, and a fix list."
+              title="A call, an audit, and a fix list."
               titleAccent="a fix list."
             />
           </RevealOnScroll>
