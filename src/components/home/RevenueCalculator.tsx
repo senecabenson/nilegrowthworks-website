@@ -165,13 +165,6 @@ export function RevenueCalculator() {
   const totalMonthly = missedRevenue + followUpLoss + nurtureGap
   const totalAnnual = totalMonthly * 12
 
-  // Dynamic mailto body
-  const mailtoHref = `mailto:hello@nilegrowthworks.com?subject=${encodeURIComponent(
-    'Revenue Leak Diagnostic'
-  )}&body=${encodeURIComponent(
-    `Calculator showed ${formatCurrency(totalMonthly)}/mo in leakage.`
-  )}`
-
   // ─── Percent calculators for slider fills ──────────────────────────────
   const pct = (val: number, min: number, max: number) =>
     ((val - min) / (max - min)) * 100
@@ -325,7 +318,7 @@ export function RevenueCalculator() {
 
               {/* CTA */}
               <div className="pt-2">
-                <MagneticButton variant="primary" href={mailtoHref}>
+                <MagneticButton variant="primary" href="/book">
                   {calculator.cta}
                 </MagneticButton>
               </div>

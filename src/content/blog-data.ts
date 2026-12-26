@@ -67,7 +67,7 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "None of these fixes require new leads. Every dollar above is already inside the business, sitting in a call log, a lease-end date, or a treatment history. The fix is a system that watches for the moment and acts on it, without waiting on someone to remember.",
           "I learned this the expensive way at The Capture Corner, the photo booth company I co-own. We were sitting on the same leak: inbound inquiries that got a reply whenever someone had a free minute, not the moment they came in. Once we built a real lead qualification and booking flow, our close rate went from about 5% to 20%, on the same team, without adding a single person. The leads were already showing up. We just stopped losing them on the way in.",
-          "That is the whole premise behind the Revenue Leak Diagnostic. In a 60 to 90 minute session, we map where your calls, follow-ups, and rebookings actually go, and price every gap in real dollars, not a guess. You leave with a written report and a prioritized fix list. The session runs $500 to $750, and if you move into a full build afterward, the fee gets credited toward setup. It is a paid audit, not a sales pitch, because guessing at a number this large is worse than not knowing it at all.",
+          "That is the whole premise behind the Revenue Leak Diagnostic. In a 60 to 90 minute session, we map where your calls, follow-ups, and rebookings actually go, and price every gap in real dollars, not a guess. You leave with a written report and a prioritized fix list. The session costs $500, and if you move into a full build afterward, the fee gets credited toward setup. It is a paid audit, not a sales pitch, because guessing at a number this large is worse than not knowing it at all.",
         ],
       },
     ],
@@ -85,7 +85,7 @@ export const blogPosts: BlogPost[] = [
       {
         question: 'How much does a Revenue Leak Diagnostic cost?',
         answer:
-          'The diagnostic runs $500 to $750 depending on how many systems we need to review, and takes a single 60 to 90 minute session plus a written report about a week later. If you move forward into a full build after seeing the numbers, the diagnostic fee is credited toward setup.',
+          'The diagnostic costs $500 flat, and takes a single 60 to 90 minute session plus a written report about a week later. If you move forward into a full build after seeing the numbers, the diagnostic fee is credited toward setup.',
       },
     ],
     relatedService: 'revenue-leak-diagnostic-hvac-plumbing',

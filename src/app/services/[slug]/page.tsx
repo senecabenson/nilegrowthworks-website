@@ -8,6 +8,7 @@ import { FinalCTA } from '@/components/home/FinalCTA'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { buildBreadcrumbSchema, buildVerticalServiceSchema } from '@/lib/schema'
 import { servicePages, getServicePage } from '@/content/services-data'
+import { siteContent } from '@/content/site'
 
 const SITE_URL = 'https://nilegrowthworks.com'
 
@@ -162,7 +163,7 @@ export default function ServiceVerticalPage({ params }: { params: { slug: string
                 Revenue Leak Diagnostic
               </p>
               <p className="mt-4 font-display italic text-[28px] sm:text-[36px] text-mist leading-none">
-                $500–$750
+                {siteContent.services.tiers[0].price}
               </p>
               <p className="mt-4 text-sm text-fog leading-relaxed">
                 Fee credited toward Full Engagement setup if you move forward.

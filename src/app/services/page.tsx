@@ -78,7 +78,7 @@ export default function ServicesPage() {
               eyebrow="BY INDUSTRY"
               title="The diagnostic, built for your vertical."
               titleAccent="your vertical."
-              description="Same $500–$750 offer. The leak looks different depending on what you run."
+              description="Same $500 offer. The leak looks different depending on what you run."
             />
           </RevealOnScroll>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">

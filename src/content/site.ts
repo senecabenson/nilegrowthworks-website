@@ -20,7 +20,7 @@ export const siteContent = {
       { label: 'Blog', href: '/blog' },
       { label: 'About', href: '/about' },
     ],
-    cta: { label: 'Start a Diagnostic', href: '/#diagnostic' },
+    cta: { label: 'Start a Diagnostic', href: '/book' },
   },
 
   hero: {
@@ -28,7 +28,7 @@ export const siteContent = {
     title: 'Build it',
     titleAccent: 'so it runs.',
     subhead: 'We find where your revenue is leaking. Then we build the systems that stop it.',
-    primaryCta: { label: 'Start the $500 Diagnostic', href: 'mailto:hello@nilegrowthworks.com?subject=Revenue Leak Diagnostic' },
+    primaryCta: { label: 'Start the $500 Diagnostic', href: '/book' },
     secondaryCta: { label: 'See how we work', href: '/services' },
     credibility: 'For service businesses doing $500K–$5M · Property Management · HVAC · Med Spa',
   },
@@ -72,7 +72,7 @@ export const siteContent = {
       {
         name: 'Revenue Leak Diagnostic',
         tier: 'TIER 1: START HERE',
-        price: '$500–$750',
+        price: '$500',
         blurb: '60–90 min diagnostic session plus a written report showing exactly where revenue leaks and what it costs. This is a deliverable, not a free sales call. Diagnostic fee credited toward setup if you move forward.',
         description: [
           'A paid, structured audit of how revenue moves through your business, from first inquiry to repeat customer. We map every manual handoff, every dropped thread, and every place a dollar can walk out the door unnoticed.',
@@ -92,7 +92,7 @@ export const siteContent = {
           'Service businesses doing $500K–$5M that suspect revenue is leaking but need numbers before they commit to fixing it.',
         notFor:
           "Teams under $500K, pre-revenue startups, or anyone looking for a free consultation. This is a paid deliverable.",
-        cta: { label: 'Book a Diagnostic', href: 'mailto:hello@nilegrowthworks.com?subject=Revenue Leak Diagnostic' },
+        cta: { label: 'Book a Diagnostic', href: '/book' },
       },
       {
         name: 'Full Engagement',
@@ -118,7 +118,7 @@ export const siteContent = {
           'Operators who ran the diagnostic, saw the number, and want the systems built, trained, and maintained without hiring a full ops team.',
         notFor:
           "Businesses committed to keeping everything inside their existing stack, or teams unwilling to migrate a CRM. See Tier 3.",
-        cta: { label: 'See Full Engagement', href: 'mailto:hello@nilegrowthworks.com?subject=Full Engagement Inquiry' },
+        cta: { label: 'See Full Engagement', href: '/contact?about=full-engagement' },
       },
       {
         name: 'Custom Build',
@@ -141,7 +141,7 @@ export const siteContent = {
           "Established operators with a CRM they're keeping, who need specific automations built right rather than a full platform swap.",
         notFor:
           'Teams without an existing CRM, or anyone looking for ongoing managed operations. Tier 2 is the better fit.',
-        cta: { label: 'Scope a Custom Build', href: 'mailto:hello@nilegrowthworks.com?subject=Custom Build Inquiry' },
+        cta: { label: 'Scope a Custom Build', href: '/contact?about=custom-build' },
       },
     ],
     faq: [
@@ -158,7 +158,7 @@ export const siteContent = {
       {
         question: 'How much does it cost?',
         answer:
-          'The diagnostic starts at $500. Full Engagement runs $5,000 setup plus $2,000 a month. Custom Build is scoped and priced per project after a working session. If you move forward on Tier 2, the diagnostic fee gets credited toward setup.',
+          'The diagnostic costs $500 flat. Full Engagement runs $5,000 setup plus $2,000 a month. Custom Build is scoped and priced per project after a working session. If you move forward on Tier 2, the diagnostic fee gets credited toward setup.',
       },
       {
         question: 'Who is this for?',
@@ -183,7 +183,7 @@ export const siteContent = {
         },
         {
           label: 'Investment',
-          values: ['$500–$750 (credited to Tier 2)', '$5K setup + $2K/month', 'Custom'],
+          values: ['$500 (credited to Tier 2)', '$5K setup + $2K/month', 'Custom'],
         },
         {
           label: 'Commitment',
@@ -374,7 +374,7 @@ export const siteContent = {
       amount: '$1,500 flat',
       optional: 'Optional $49/mo and I keep it running. Pay in full, or split it into two.',
       note: 'Most owners make it back in a month or two of recovered bookings and paid invoices.',
-      cta: { label: 'Get Client Admin Autopilot', href: 'mailto:hello@nilegrowthworks.com?subject=Client Admin Autopilot' },
+      cta: { label: 'Get Client Admin Autopilot', href: '/contact?about=client-admin-autopilot' },
     },
     tagline: 'Build it so it runs.',
   },
@@ -383,7 +383,7 @@ export const siteContent = {
     eyebrow: 'READY?',
     title: "Let's find where your revenue is leaking.",
     body: '$500 diagnostic. 60–90 minutes. A written report. Credited toward setup if you move forward.',
-    cta: { label: 'Book a Diagnostic', href: 'mailto:hello@nilegrowthworks.com?subject=Revenue Leak Diagnostic' },
+    cta: { label: 'Book a Diagnostic', href: '/book' },
   },
 
   footer: {

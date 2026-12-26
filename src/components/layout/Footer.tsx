@@ -25,6 +25,18 @@ export function Footer() {
               {siteContent.footer.email}
             </a>
             <span className="text-[14px] text-slate">{siteContent.footer.location}</span>
+            <Link
+              href="/contact"
+              className="mt-4 text-[14px] text-fog hover:text-mist transition-colors w-fit"
+            >
+              Contact
+            </Link>
+            <Link
+              href="/privacy"
+              className="text-[14px] text-fog hover:text-mist transition-colors w-fit"
+            >
+              Privacy
+            </Link>
           </div>
 
           {/* Column 3: nav links + email icon */}
@@ -67,6 +79,12 @@ export function Footer() {
               className="text-sm text-fog hover:text-mist transition-colors w-fit mt-2"
             >
               Blog
+            </Link>
+            <Link
+              href="/client-admin-autopilot"
+              className="text-sm text-fog hover:text-mist transition-colors w-fit"
+            >
+              Client Admin Autopilot
             </Link>
           </div>
         </div>

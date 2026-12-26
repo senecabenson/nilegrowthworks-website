@@ -38,12 +38,12 @@ export const servicePages: ServicePage[] = [
     title: 'Revenue Leak Diagnostic for Property Management',
     metaTitle: 'Property Mgmt Revenue Leak Diagnostic · NILE GrowthWorks',
     metaDescription:
-      'Property management revenue leak diagnostic for San Diego owners. A $500-$750 session maps missed placements and slow follow-up costing you money.',
+      'Property management revenue leak diagnostic for San Diego owners. A $500 session maps missed placements and slow follow-up costing you money.',
     h1: 'Find the property management revenue leak in San Diego before it costs you another owner.',
     h1Accent: 'before it costs you another owner.',
     eyebrow: 'PROPERTY MANAGEMENT · REVENUE LEAK DIAGNOSTIC',
     intro:
-      "San Diego property managers run into the same problem every month: the property management revenue leak San Diego owners never see coming, because it never shows up on a P&L. It hides in the gap between a signed lease and the follow-up call nobody made, between an interested owner and the email sitting unanswered for two days. NILE GrowthWorks runs a $500 to $750 diagnostic built for property management companies doing $500K to $5M a year. In 60 to 90 minutes we map where owner leads go cold, where tenant renewals slip, and what each dropped thread costs every month. You leave with numbers, not guesses.",
+      "San Diego property managers run into the same problem every month: the property management revenue leak San Diego owners never see coming, because it never shows up on a P&L. It hides in the gap between a signed lease and the follow-up call nobody made, between an interested owner and the email sitting unanswered for two days. NILE GrowthWorks runs a $500 diagnostic built for property management companies doing $500K to $5M a year. In 60 to 90 minutes we map where owner leads go cold, where tenant renewals slip, and what each dropped thread costs every month. You leave with numbers, not guesses.",
     leakStats: [
       {
         stat: '$8,100/mo',
@@ -90,7 +90,7 @@ export const servicePages: ServicePage[] = [
       {
         question: 'How much does a Revenue Leak Diagnostic cost for a property management company?',
         answer:
-          'The diagnostic runs $500 to $750 depending on the size of your portfolio and how many systems we need to review. If you move forward into a Full Engagement build afterward, the diagnostic fee is credited toward setup, so the audit never becomes a sunk cost.',
+          'The diagnostic costs $500 flat, whatever the size of your portfolio. If you move forward into a Full Engagement build afterward, the diagnostic fee is credited toward setup, so the audit never becomes a sunk cost.',
       },
       {
         question: 'Do you work with owner-side, tenant-side, or both parts of property management?',
@@ -108,7 +108,7 @@ export const servicePages: ServicePage[] = [
           'The session itself is live and runs 60 to 90 minutes. Your written report, with a prioritized fix list and dollar estimates for each fix, follows within about a week. Nothing changes in your business during the diagnostic itself. It is a paid audit, not an implementation.',
       },
     ],
-    cta: { label: 'Book the PM Diagnostic', href: 'mailto:hello@nilegrowthworks.com?subject=Property Management Revenue Leak Diagnostic' },
+    cta: { label: 'Book the PM Diagnostic', href: '/book' },
   },
   {
     slug: 'revenue-leak-diagnostic-hvac-plumbing',
@@ -116,12 +116,12 @@ export const servicePages: ServicePage[] = [
     title: 'Revenue Leak Diagnostic for HVAC & Plumbing',
     metaTitle: 'HVAC & Plumbing Revenue Leak Diagnostic · NILE GrowthWorks',
     metaDescription:
-      'HVAC plumbing missed calls cost San Diego shops real revenue. Our $500-$750 diagnostic maps every leak and hands you a fix list within a week.',
+      'HVAC plumbing missed calls cost San Diego shops real revenue. Our $500 diagnostic maps every leak and hands you a fix list within a week.',
     h1: 'HVAC plumbing missed calls are draining revenue out of your San Diego shop, right now.',
     h1Accent: 'right now.',
     eyebrow: 'HVAC & PLUMBING · REVENUE LEAK DIAGNOSTIC',
     intro:
-      "Every ringing phone your HVAC or plumbing shop doesn't answer is a ticket walking to a competitor. HVAC plumbing missed calls revenue San Diego shops lose adds up fast: a $700 average service call, four missed calls a week, and no system catching any of it. NILE GrowthWorks runs a $500 to $750 diagnostic built for HVAC and plumbing operators doing $500K to $5M a year. In 60 to 90 minutes we map missed calls, slow dispatch, and rebooking gaps, and price exactly what each one costs. You leave with a report, not a sales pitch.",
+      "Every ringing phone your HVAC or plumbing shop doesn't answer is a ticket walking to a competitor. HVAC plumbing missed calls revenue San Diego shops lose adds up fast: a $700 average service call, four missed calls a week, and no system catching any of it. NILE GrowthWorks runs a $500 diagnostic built for HVAC and plumbing operators doing $500K to $5M a year. In 60 to 90 minutes we map missed calls, slow dispatch, and rebooking gaps, and price exactly what each one costs. You leave with a report, not a sales pitch.",
     leakStats: [
       {
         stat: '$11,200/mo',
@@ -168,7 +168,7 @@ export const servicePages: ServicePage[] = [
       {
         question: 'What does the HVAC and plumbing Revenue Leak Diagnostic include?',
         answer:
-          'A 60 to 90 minute live session covering call answer rates, dispatch speed, and post-job follow-up, plus a written report with a revenue leak map, a prioritized fix list, and cost estimates for each fix. Everything is priced at $500 to $750, credited toward setup if you move into a Full Engagement build.',
+          'A 60 to 90 minute live session covering call answer rates, dispatch speed, and post-job follow-up, plus a written report with a revenue leak map, a prioritized fix list, and cost estimates for each fix. The price is $500 flat, credited toward setup if you move into a Full Engagement build.',
       },
       {
         question: 'Do you set up missed-call text-back during the diagnostic?',
@@ -186,7 +186,7 @@ export const servicePages: ServicePage[] = [
           'Shops doing $500K to $5M a year with more than one truck on the road and a phone ringing more often than the owner personally answers. Below this range, a missed call is a rare event you notice. Above it, missed calls become a pattern your team stops seeing because it happens every week.',
       },
     ],
-    cta: { label: 'Book the HVAC & Plumbing Diagnostic', href: 'mailto:hello@nilegrowthworks.com?subject=HVAC & Plumbing Revenue Leak Diagnostic' },
+    cta: { label: 'Book the HVAC & Plumbing Diagnostic', href: '/book' },
   },
   {
     slug: 'revenue-leak-diagnostic-med-spa',
@@ -194,12 +194,12 @@ export const servicePages: ServicePage[] = [
     title: 'Revenue Leak Diagnostic for Med Spa & Aesthetics',
     metaTitle: 'Med Spa Revenue Leak Diagnostic · NILE GrowthWorks',
     metaDescription:
-      'Med spa client follow-up automation starts with a $500-$750 diagnostic. See where San Diego med spas lose repeat revenue and how to capture it.',
+      'Med spa client follow-up automation starts with a $500 diagnostic. See where San Diego med spas lose repeat revenue and how to capture it.',
     h1: 'Med spa client follow-up automation starts with knowing where San Diego spas lose repeat clients.',
     h1Accent: 'where San Diego spas lose repeat clients.',
     eyebrow: 'MED SPA & AESTHETICS · REVENUE LEAK DIAGNOSTIC',
     intro:
-      "Most med spas build a loyal client base by accident, one referral at a time, with no system behind it. Med spa client follow-up automation San Diego owners are missing would turn a single Botox or filler visit into a repeat client relationship, but without it, 73% of this repeat potential sits uncaptured. NILE GrowthWorks runs a $500 to $750 diagnostic built for med spas and aesthetics practices doing $500K to $5M a year. In 60 to 90 minutes we map every point a client falls out of your rebooking cycle and price what it costs you. You leave with a report, not a product pitch.",
+      "Most med spas build a loyal client base by accident, one referral at a time, with no system behind it. Med spa client follow-up automation San Diego owners are missing would turn a single Botox or filler visit into a repeat client relationship, but without it, 73% of this repeat potential sits uncaptured. NILE GrowthWorks runs a $500 diagnostic built for med spas and aesthetics practices doing $500K to $5M a year. In 60 to 90 minutes we map every point a client falls out of your rebooking cycle and price what it costs you. You leave with a report, not a product pitch.",
     leakStats: [
       {
         stat: '73%',
@@ -264,7 +264,7 @@ export const servicePages: ServicePage[] = [
           'Practices doing $500K to $5M a year with more than one provider and a client list large enough for front-desk staff to lose track of every retreatment date. Smaller solo practices often manage follow-up by memory fine on their own. Once a spa is booking multiple providers and rooms, memory stops being a system.',
       },
     ],
-    cta: { label: 'Book the Med Spa Diagnostic', href: 'mailto:hello@nilegrowthworks.com?subject=Med Spa Revenue Leak Diagnostic' },
+    cta: { label: 'Book the Med Spa Diagnostic', href: '/book' },
   },
 ]
 

@@ -1,6 +1,7 @@
 import { siteContent } from '@/content/site'
 import type { ServicePage } from '@/content/services-data'
 import type { BlogPost } from '@/content/blog-data'
+import { booking } from '@/content/booking'
 
 const SITE_URL = 'https://nilegrowthworks.com'
 
@@ -120,8 +121,36 @@ export function buildVerticalServiceSchema(page: ServicePage) {
       priceCurrency: 'USD',
       priceSpecification: {
         '@type': 'PriceSpecification',
-        minPrice: 500,
-        maxPrice: 750,
+        minPrice: booking.minPrice,
+        maxPrice: booking.maxPrice,
+        priceCurrency: 'USD',
+      },
+    },
+  })
+}
+
+export function buildBookingServiceSchema() {
+  const url = `${SITE_URL}/book`
+
+  return omitEmpty({
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}/#service`,
+    name: 'Revenue Leak Diagnostic',
+    serviceType: 'Revenue Leak Diagnostic',
+    provider: { '@id': `${SITE_URL}/#org` },
+    areaServed: [...siteContent.organization.areaServed],
+    description: siteContent.services.tiers[0].blurb,
+    url,
+    offers: {
+      '@type': 'Offer',
+      name: 'Revenue Leak Diagnostic',
+      url,
+      priceCurrency: 'USD',
+      priceSpecification: {
+        '@type': 'PriceSpecification',
+        minPrice: booking.minPrice,
+        maxPrice: booking.maxPrice,
         priceCurrency: 'USD',
       },
     },
