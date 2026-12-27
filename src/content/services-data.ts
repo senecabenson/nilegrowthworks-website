@@ -17,6 +17,7 @@ export interface ServicePage {
   metaTitle: string
   metaDescription: string
   h1: string
+  /** Follows h1 on the page, in gold. */
   h1Accent: string
   eyebrow: string
   intro: string
@@ -39,11 +40,11 @@ export const servicePages: ServicePage[] = [
     metaTitle: 'Property Mgmt Revenue Leak Diagnostic · NILE GrowthWorks',
     metaDescription:
       'Property management revenue leak diagnostic for San Diego owners. A $500 session maps missed placements and slow follow-up costing you money.',
-    h1: 'Find the property management revenue leak in San Diego before it costs you another owner.',
-    h1Accent: 'before it costs you another owner.',
+    h1: 'Find the revenue leak in your',
+    h1Accent: 'property management company.',
     eyebrow: 'Property management · Revenue Leak Diagnostic',
     intro:
-      "San Diego property managers run into the same problem every month: the property management revenue leak San Diego owners never see coming, because it never shows up on a P&L. It hides in the gap between a signed lease and the follow-up call nobody made, between an interested owner and the email sitting unanswered for two days. NILE GrowthWorks runs a $500 diagnostic built for property management companies doing $500K to $5M a year. In 60 to 90 minutes we map where owner leads go cold, where tenant renewals slip, and what each dropped thread costs every month. You leave with numbers, not guesses.",
+      "A Revenue Leak Diagnostic shows a San Diego property management company where owner leads go cold, where renewals slip, and what each one costs a month. It's $500 flat for a 60 to 90 minute live session by video, an audit of your numbers, and a written report. It's built for companies doing $500K to $5M a year.",
     trade: 'Property Management',
     example: '{n} missed owner lead a week at a {ticket} average management value.',
     leakTitle: 'Where does a property management company lose revenue?',
@@ -114,11 +115,11 @@ export const servicePages: ServicePage[] = [
     metaTitle: 'HVAC & Plumbing Revenue Leak Diagnostic · NILE GrowthWorks',
     metaDescription:
       'HVAC plumbing missed calls cost San Diego shops real revenue. Our $500 diagnostic maps every leak and hands you a fix list within a week.',
-    h1: 'HVAC plumbing missed calls are draining revenue out of your San Diego shop, right now.',
-    h1Accent: 'right now.',
+    h1: 'Missed calls are costing your',
+    h1Accent: 'HVAC or plumbing shop jobs.',
     eyebrow: 'HVAC and plumbing · Revenue Leak Diagnostic',
     intro:
-      "Every ringing phone your HVAC or plumbing shop doesn't answer is a ticket walking to a competitor. HVAC plumbing missed calls revenue San Diego shops lose adds up fast: a $700 average service call, four missed calls a week, and no system catching any of it. NILE GrowthWorks runs a $500 diagnostic built for HVAC and plumbing operators doing $500K to $5M a year. In 60 to 90 minutes we map missed calls, slow dispatch, and rebooking gaps, and price exactly what each one costs. You leave with a report, not a sales pitch.",
+      "When nobody picks up, the customer calls the next shop. A Revenue Leak Diagnostic shows a San Diego HVAC or plumbing shop how many jobs missed calls, slow callbacks, and skipped rebooking cost each month. It's $500 flat for a 60 to 90 minute live session by video, an audit of your numbers, and a written report.",
     trade: 'HVAC & Plumbing',
     example: '{n} missed calls a week at a {ticket} average ticket.',
     leakTitle: 'Where does an HVAC or plumbing shop lose revenue?',
@@ -189,11 +190,11 @@ export const servicePages: ServicePage[] = [
     metaTitle: 'Med Spa Revenue Leak Diagnostic · NILE GrowthWorks',
     metaDescription:
       'Med spa client follow-up automation starts with a $500 diagnostic. See where San Diego med spas lose repeat revenue and how to capture it.',
-    h1: 'Med spa client follow-up automation starts with knowing where San Diego spas lose repeat clients.',
-    h1Accent: 'where San Diego spas lose repeat clients.',
+    h1: 'Find where your med spa',
+    h1Accent: 'loses repeat clients.',
     eyebrow: 'Med spa and aesthetics · Revenue Leak Diagnostic',
     intro:
-      "Most med spas build a loyal client base by accident, one referral at a time, with no system behind it. Med spa client follow-up automation San Diego owners are missing would turn a single Botox or filler visit into a repeat client relationship, but without it, that repeat revenue sits uncaptured. NILE GrowthWorks runs a $500 diagnostic built for med spas and aesthetics practices doing $500K to $5M a year. In 60 to 90 minutes we map every point a client falls out of your rebooking cycle and price what it costs you. You leave with a report, not a product pitch.",
+      "A Revenue Leak Diagnostic shows a San Diego med spa where client follow-up breaks down after a visit, and what each missed rebooking costs. It's $500 flat for a 60 to 90 minute live session by video, an audit of your numbers, and a written report. It's built for practices doing $500K to $5M a year.",
     trade: 'Med Spa',
     example: '{n} missed calls or messages a week at a {ticket} average visit.',
     leakTitle: 'Where does a med spa lose revenue?',
