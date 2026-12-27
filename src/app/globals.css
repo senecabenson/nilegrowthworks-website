@@ -61,7 +61,12 @@
   .sec-head .lede { margin-top: 18px; }
   .lede { font-size: 19px; line-height: 1.55; }
 
-  .paper { --bg: #fbf9f3; --bg2: #f3efe2; --fg: #141414; --muted: #55524a; --rule: var(--paper-line); --gold-text: #735d08; --teal: #12626e; --field: #ffffff; --danger: #8a2b1d; color-scheme: light; background: var(--paper); color: var(--fg); border: 1px solid var(--paper-line); box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.14); }
+  .paper { --bg: #fbf9f3; --bg2: #f3efe2; --fg: #141414; --muted: #55524a; --rule: var(--paper-line); --gold-text: #735d08; --teal: #12626e; --field: #ffffff; --danger: #8a2b1d; --slider: #1a2744; color-scheme: light; background: var(--paper); color: var(--fg); border: 1px solid var(--paper-line); box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.14); }
+  /* In dark mode the paper goes dark too, a shade lighter than the page so it still reads as a card. */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) .paper { color-scheme: dark; --paper: #2a2821; --paper-line: #6b6552; --bg: #2a2821; --bg2: #38352b; --fg: #f0f1f2; --muted: #bdb9ad; --gold-text: #d6b53a; --teal: #7fd0db; --field: #1b1a16; --danger: #ffa397; --slider: #d6b53a; box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.45); }
+  }
+  :root[data-theme='dark'] .paper { color-scheme: dark; --paper: #2a2821; --paper-line: #6b6552; --bg: #2a2821; --bg2: #38352b; --fg: #f0f1f2; --muted: #bdb9ad; --gold-text: #d6b53a; --teal: #7fd0db; --field: #1b1a16; --danger: #ffa397; --slider: #d6b53a; box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.45); }
   .paper-title { font: 600 14px/1.3 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; border-bottom: 2px solid var(--fg); padding-bottom: 12px; }
 
   /* Header */
@@ -101,7 +106,7 @@
   .st-line dd { font: 500 22px/1.2 var(--serif); white-space: nowrap; }
   .st-ctl { display: flex; align-items: center; gap: 12px; min-height: 44px; }
   .st-ctl label { font-size: 14px; color: var(--muted); flex: 0 0 7.2em; }
-  .st-ctl input { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: #1a2744; }
+  .st-ctl input { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: var(--slider); }
   .st-ctl output { font: 600 15px/1 var(--sans); flex: 0 0 3.8em; text-align: right; }
   .st-total { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; border-top: 2px solid var(--fg); margin-top: -1px; padding-top: 14px; }
   .st-total .k { font: 700 15px/1.25 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; }
