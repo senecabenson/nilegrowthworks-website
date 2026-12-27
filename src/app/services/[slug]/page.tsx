@@ -96,7 +96,7 @@ export default function ServiceVerticalPage({ params }: { params: { slug: string
       </Section>
 
       <Faq faq={page.faq} />
-      <BookCta withEstimate />
+      <BookCta estimateFor={page.trade} />
     </>
   )
 }

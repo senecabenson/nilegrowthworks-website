@@ -2,21 +2,21 @@
 
 import Link from 'next/link'
 import { useEstimate } from '@/components/site/estimate'
-import { money } from '@/content/calculator'
+import { DEFAULT_TRADE, money, type Trade } from '@/content/calculator'
 import { booking } from '@/content/booking'
 
-/** Closes every page. On pages with the statement it carries the visitor's own estimate. */
-export function BookSlip({ withEstimate }: { withEstimate?: boolean }) {
-  const estimate = useEstimate()
+/** Closes most pages. Pass the trade on pages with a statement, and it carries the visitor's own estimate. */
+export function BookSlip({ estimateFor }: { estimateFor?: Trade }) {
+  const estimate = useEstimate(estimateFor ?? DEFAULT_TRADE)
 
   return (
     <div className="paper slip">
       <h3 className="paper-title">Diagnostic request</h3>
-      <dl>
-        {withEstimate && (
+      <dl className="slip-rows">
+        {estimateFor && (
           <div>
             <dt>Your estimate, from the statement above</dt>
-            <dd className="num">{money(estimate)} a month</dd>
+            <dd className="num whitespace-nowrap">{money(estimate)} a month</dd>
           </div>
         )}
         <div>

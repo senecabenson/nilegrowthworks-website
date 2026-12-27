@@ -1,7 +1,8 @@
 import { BookSlip } from '@/components/site/BookSlip'
+import type { Trade } from '@/content/calculator'
 import { siteContent } from '@/content/site'
 
-export function BookCta({ withEstimate }: { withEstimate?: boolean }) {
+export function BookCta({ estimateFor }: { estimateFor?: Trade }) {
   const { label, title, body } = siteContent.finalCta
   const { email } = siteContent.organization
 
@@ -19,7 +20,7 @@ export function BookCta({ withEstimate }: { withEstimate?: boolean }) {
             </a>
           </p>
         </div>
-        <BookSlip withEstimate={withEstimate} />
+        <BookSlip estimateFor={estimateFor} />
       </div>
     </section>
   )

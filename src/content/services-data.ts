@@ -39,7 +39,7 @@ export const servicePages: ServicePage[] = [
     title: 'Revenue Leak Diagnostic for Property Management',
     metaTitle: 'Property Mgmt Revenue Leak Diagnostic · NILE GrowthWorks',
     metaDescription:
-      'Property management revenue leak diagnostic for San Diego owners. A $500 session maps missed placements and slow follow-up costing you money.',
+      'Revenue leak diagnostic for San Diego property management companies. $500 flat to see where owner leads and renewals slip, and what each one costs.',
     h1: 'Find the revenue leak in your',
     h1Accent: 'property management company.',
     eyebrow: 'Property management · Revenue Leak Diagnostic',
@@ -114,12 +114,12 @@ export const servicePages: ServicePage[] = [
     title: 'Revenue Leak Diagnostic for HVAC & Plumbing',
     metaTitle: 'HVAC & Plumbing Revenue Leak Diagnostic · NILE GrowthWorks',
     metaDescription:
-      'HVAC plumbing missed calls cost San Diego shops real revenue. Our $500 diagnostic maps every leak and hands you a fix list within a week.',
-    h1: 'Missed calls are costing your',
-    h1Accent: 'HVAC or plumbing shop jobs.',
+      'See what missed calls and slow callbacks cost your San Diego HVAC or plumbing shop. A $500 live session, an audit, and a written fix list.',
+    h1: 'Missed calls are costing your HVAC or plumbing shop',
+    h1Accent: 'real jobs.',
     eyebrow: 'HVAC and plumbing · Revenue Leak Diagnostic',
     intro:
-      "When nobody picks up, the customer calls the next shop. A Revenue Leak Diagnostic shows a San Diego HVAC or plumbing shop how many jobs missed calls, slow callbacks, and skipped rebooking cost each month. It's $500 flat for a 60 to 90 minute live session by video, an audit of your numbers, and a written report.",
+      "When nobody picks up, the customer calls the next shop. A Revenue Leak Diagnostic shows a San Diego HVAC or plumbing shop what missed calls, slow callbacks, and skipped rebooking cost each month. It's $500 flat for a 60 to 90 minute live session by video, an audit of your numbers, and a written report.",
     trade: 'HVAC & Plumbing',
     example: '{n} missed calls a week at a {ticket} average ticket.',
     leakTitle: 'Where does an HVAC or plumbing shop lose revenue?',
@@ -173,7 +173,7 @@ export const servicePages: ServicePage[] = [
       {
         question: 'Is this only for emergency service calls, or does it cover maintenance plans too?',
         answer:
-          'It covers both. Emergency HVAC and plumbing calls leak the fastest because response time decides the job, but maintenance plan renewals and seasonal tune-up rebooking leak as much revenue over a year. The diagnostic maps your full customer lifecycle, not the emergency line alone.',
+          'It covers both. Emergency HVAC and plumbing calls leak the fastest because response time decides the job, but maintenance plan renewals and seasonal tune-ups leak revenue too, a little at a time. The diagnostic maps your full customer lifecycle, not the emergency line alone.',
       },
       {
         question: 'What size HVAC or plumbing company is a good fit for this?',
@@ -189,7 +189,7 @@ export const servicePages: ServicePage[] = [
     title: 'Revenue Leak Diagnostic for Med Spa & Aesthetics',
     metaTitle: 'Med Spa Revenue Leak Diagnostic · NILE GrowthWorks',
     metaDescription:
-      'Med spa client follow-up automation starts with a $500 diagnostic. See where San Diego med spas lose repeat revenue and how to capture it.',
+      'See where your San Diego med spa loses repeat clients after the first visit, and what it costs. A $500 live session, an audit, and a written report.',
     h1: 'Find where your med spa',
     h1Accent: 'loses repeat clients.',
     eyebrow: 'Med spa and aesthetics · Revenue Leak Diagnostic',

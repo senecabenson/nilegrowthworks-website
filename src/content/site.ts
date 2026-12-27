@@ -298,7 +298,7 @@ export const siteContent = {
       label: 'How we work with clients',
       title: 'Four principles, not a pitch deck.',
       paragraphs: [
-        { lead: 'Grounded, not arrogant.', body: 'We know our craft, but we never talk down to anyone. The tone is "I\'ve seen this problem before, and here\'s what\'s worked." Not "let me tell you what you\'re doing wrong."' },
+        { lead: 'Grounded, not arrogant.', body: 'We know our work, but we never talk down to anyone. The tone is "I\'ve seen this problem before, and here\'s what\'s worked." Not "let me tell you what you\'re doing wrong."' },
         { lead: 'Real, not polished.', body: 'We don\'t hide behind jargon. If something is broken, we say it\'s broken. If something is working, we celebrate it. You should read our materials and think "this is a real person," not "this was written by a committee."' },
         { lead: 'Direct, not cold.', body: 'We get to the point. We don\'t waste your time. But direct doesn\'t mean harsh. It means we respect you enough to be clear.' },
         { lead: 'Warm, not soft.', body: 'We care about the people we work with. We use humor where it fits. But warmth doesn\'t mean we avoid hard truths. It means we deliver them like someone who actually gives a damn about your outcome.' },

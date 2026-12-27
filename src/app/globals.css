@@ -74,6 +74,8 @@
   .nav-link:hover, .nav-link[aria-current] { color: var(--gold-text); }
   .nav-link[aria-current] { border-color: var(--gold-text); }
   .site-head .btn { padding: 12px 18px; font-size: 14px; min-height: 44px; }
+  .site-head .bar > * { flex: none; }
+  @media (max-width: 359px) { .site-head .btn { display: none; } }
 
   /* Hero */
   .hero { padding-block: 48px 72px; background: var(--bg); }
@@ -133,8 +135,8 @@
   /* Report contents and rate card */
   .contents { padding: 28px 24px; }
   .contents ol { counter-reset: c; }
-  .contents ol li { counter-increment: c; display: flex; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--rule); font-size: 16px; }
-  .contents ol li::before { content: counter(c); font: 600 15px/1.6 var(--sans); color: var(--muted); flex: 0 0 1.2em; }
+  .contents ol li { counter-increment: c; display: grid; grid-template-columns: 1.2em minmax(0, 1fr); gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--rule); font-size: 16px; }
+  .contents ol li::before { content: counter(c); font: 600 15px/1.6 var(--sans); color: var(--muted); }
   .rates { width: 100%; border-collapse: collapse; border-top: 2px solid var(--fg); }
   .rates caption { text-align: left; padding-bottom: 12px; }
   .rates th, .rates td { text-align: left; vertical-align: top; padding: 18px 16px 18px 0; border-bottom: 1px solid var(--rule); font-size: 16px; }
@@ -149,6 +151,7 @@
     .rates, .rates tbody, .rates tr, .rates th, .rates td, .rates caption { display: block; }
     .rates tr { padding: 20px 0; border-bottom: 1px solid var(--rule); }
     .rates tbody th, .rates td { border: 0; padding: 4px 0; }
+    .rates caption { padding-top: 14px; padding-bottom: 0; }
     .rates td::before { content: attr(data-h) ': '; font-weight: 600; color: var(--muted); }
   }
 
@@ -172,9 +175,9 @@
 
   /* Booking slip */
   .slip { padding: 28px 24px; }
-  .slip dl > div { display: flex; justify-content: space-between; gap: 20px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
-  .slip dt { color: var(--muted); font-size: 15px; }
-  .slip dd { font-weight: 600; text-align: right; }
+  .slip-rows > div { display: flex; justify-content: space-between; gap: 20px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .slip-rows dt { color: var(--muted); font-size: 15px; }
+  .slip-rows dd { font-weight: 600; text-align: right; }
 
   /* Footer */
   .site-foot { border-top: 1px solid var(--rule); padding-block: 56px; font-size: 16px; }

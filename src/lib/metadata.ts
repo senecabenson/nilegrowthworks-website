@@ -7,7 +7,10 @@ interface PageMeta {
   publishedTime?: string
 }
 
-/** Title, description, canonical and share tags for one page. Next adds the share image from app/opengraph-image. */
+// Next drops the root share image as soon as a page sets its own openGraph, so name it here.
+const image = { url: '/opengraph-image', width: 1200, height: 630, alt: 'NILE GrowthWorks' }
+
+/** Title, description, canonical and share tags for one page. */
 export function pageMetadata({ title, description, path, publishedTime }: PageMeta): Metadata {
   return {
     title,
@@ -19,8 +22,9 @@ export function pageMetadata({ title, description, path, publishedTime }: PageMe
       url: `https://nilegrowthworks.com${path}`,
       siteName: 'NILE GrowthWorks',
       locale: 'en_US',
+      images: [image],
       ...(publishedTime ? { type: 'article' as const, publishedTime } : { type: 'website' as const }),
     },
-    twitter: { card: 'summary_large_image', title, description },
+    twitter: { card: 'summary_large_image', title, description, images: [image.url] },
   }
 }

@@ -8,6 +8,17 @@ Backlog of fixes and improvements for the NILE GrowthWorks marketing site (Next.
 
 ---
 
+## Done in the redesign (2026-12-26)
+
+- New look on every page, light and dark, with the leak statement as the hero. Fade-ins, grain and Framer Motion are gone.
+- Booking buttons go to `/book`. The diagnostic is $500 flat everywhere. New `/contact` and `/privacy`.
+- Share image on every route, `/client-admin-autopilot` linked in the footer, heading order fixed, menu button labeled, sliders announce their values.
+- One basis for the trade figures: the calculator. The property management preset is 1 missed lead a week, not 3.
+- Unsourced stats removed. En dashes in ranges are now "to".
+- The entries below that name old components describe the site before this change.
+
+---
+
 ## Done this pass (2026-07-22)
 
 - **DONE — Em dashes in About body copy.** `src/components/about/BrandStory.tsx` (2 spots) → split into sentences.

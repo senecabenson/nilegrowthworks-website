@@ -9,6 +9,7 @@ import { Faq } from '@/components/site/Faq'
 import { Byline } from '@/components/site/Byline'
 import { BookCta } from '@/components/site/BookCta'
 import { SITE_UPDATED, siteContent } from '@/content/site'
+import { DEFAULT_TRADE } from '@/content/calculator'
 import { servicePages } from '@/content/services-data'
 
 export default function Home() {
@@ -116,7 +117,7 @@ export default function Home() {
         <Byline updated={SITE_UPDATED} className="mt-6" />
       </Faq>
 
-      <BookCta withEstimate />
+      <BookCta estimateFor={DEFAULT_TRADE} />
     </>
   )
 }

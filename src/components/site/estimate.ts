@@ -1,9 +1,8 @@
 import { useSyncExternalStore } from 'react'
-import { DEFAULT_TRADE, leak, presets } from '@/content/calculator'
+import { DEFAULT_TRADE, leak, presets, type Trade } from '@/content/calculator'
 
-// The statement at the top of the home page and the booking slip at the bottom show the same total.
-const first = leak(presets[DEFAULT_TRADE]).total
-let total = first
+// The statement at the top of a page and the booking slip at the bottom show the same total.
+let total = leak(presets[DEFAULT_TRADE]).total
 const listeners = new Set<() => void>()
 
 export function setEstimate(value: number) {
@@ -11,12 +10,12 @@ export function setEstimate(value: number) {
   listeners.forEach((listener) => listener())
 }
 
-export const useEstimate = () =>
+export const useEstimate = (trade: Trade) =>
   useSyncExternalStore(
     (listener) => {
       listeners.add(listener)
       return () => listeners.delete(listener)
     },
     () => total,
-    () => first
+    () => leak(presets[trade]).total
   )
