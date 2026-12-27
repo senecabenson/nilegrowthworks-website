@@ -79,7 +79,7 @@ export default function ClientAdminAutopilotPage() {
               {price.cta.label}
             </Link>
           </div>
-          <div className="paper contents min-w-0">
+          <div className="paper sheet min-w-0">
             <h2 className="paper-title">{included.title}</h2>
             <ol>
               {included.items.map((item) => (

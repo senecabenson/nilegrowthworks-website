@@ -65,7 +65,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             </section>
           ))}
           {related && (
-            <aside className="paper contents">
+            <aside className="paper sheet">
               <h2 className="paper-title">Run it with your numbers</h2>
               <p className="mt-4">
                 The {related.vertical} page has the same math with sliders, so you set the ticket size and the missed
