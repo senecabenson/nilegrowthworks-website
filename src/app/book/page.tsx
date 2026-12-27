@@ -6,12 +6,16 @@ import FaqBlock from '@/components/services/FaqBlock'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { buildBookingServiceSchema, buildBreadcrumbSchema } from '@/lib/schema'
 import { siteContent } from '@/content/site'
-import { booking, bookPage, isFlatPrice } from '@/content/booking'
+import { booking, bookPage, isFlatPrice, intakeQuestions, refundRuleText } from '@/content/booking'
 
 const breadcrumb = buildBreadcrumbSchema([
   { name: 'Home', path: '/' },
   { name: 'Book', path: '/book' },
 ])
+
+const showRefundRule =
+  booking.chargeAt === 'booking' &&
+  (booking.refundRule === 'agreed' || (booking.refundRule === 'suggested' && booking.preview))
 
 export default function BookPage() {
   const diagnostic = siteContent.services.tiers[0]
@@ -39,7 +43,7 @@ export default function BookPage() {
                 {booking.priceLabel}
               </p>
               <p className="mt-3 text-sm text-fog leading-relaxed max-w-md">
-                {isFlatPrice ? 'One price. ' : 'You see your exact price before you pay. '}
+                {isFlatPrice ? 'One flat price. ' : 'You see your exact price before you pay. '}
                 Credited toward setup if you move into a Full Engagement.
               </p>
             </div>
@@ -68,8 +72,17 @@ export default function BookPage() {
             >
               <h2 className="font-display text-3xl text-mist">Pick your time.</h2>
               <p className="mt-4 text-body text-fog leading-relaxed">
-                The button opens our calendar. You choose a slot, answer a few questions, and pay{' '}
-                {booking.priceLabel}.
+                {booking.chargeAt === 'booking' ? (
+                  <>
+                    The button opens our calendar. You choose a slot, answer a few questions, and pay{' '}
+                    {booking.priceLabel}.
+                  </>
+                ) : (
+                  <>
+                    The button opens our calendar. You choose a slot and answer a few questions. You
+                    pay {booking.priceLabel} after the call, and only if you want the audit.
+                  </>
+                )}
               </p>
               <div className="mt-8">
                 {booking.bookingUrl ? (
@@ -90,6 +103,16 @@ export default function BookPage() {
                   </>
                 )}
               </div>
+              {showRefundRule && (
+                <div className="mt-6 text-base text-fog leading-relaxed">
+                  <p>{refundRuleText}</p>
+                  {booking.refundRule === 'suggested' && (
+                    <p className="mt-3 border border-teal/60 bg-teal/10 px-4 py-3 text-sm text-mist">
+                      Suggested refund rule, not agreed yet. It stays off the live page until you say yes.
+                    </p>
+                  )}
+                </div>
+              )}
               <p className="mt-6 text-sm text-slate">
                 Not ready?{' '}
                 <Link href="/contact" className="text-fog underline underline-offset-4 hover:text-mist">
@@ -117,14 +140,23 @@ export default function BookPage() {
             className="mb-12"
           />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-            <dl className="lg:col-span-7">
-              {bookPage.intake.questions.map((q) => (
-                <div key={q.ask} className="border-t border-mist/10 py-5">
-                  <dt className="text-lg font-semibold text-mist">{q.ask}</dt>
-                  <dd className="mt-1 text-base text-fog leading-relaxed">{q.why}</dd>
+            <div className="lg:col-span-7">
+              {bookPage.intake.groups.map((group) => (
+                <div key={group.title} className="mb-10 last:mb-0">
+                  <h3 className="text-base font-semibold text-ember">{group.title}</h3>
+                  <dl className="mt-4">
+                    {intakeQuestions
+                      .filter((q) => q.required === group.required)
+                      .map((q) => (
+                        <div key={q.ask} className="border-t border-mist/10 py-4">
+                          <dt className="text-lg font-semibold text-mist">{q.ask}</dt>
+                          <dd className="mt-1 text-base text-fog leading-relaxed">{q.hint}</dd>
+                        </div>
+                      ))}
+                  </dl>
                 </div>
               ))}
-            </dl>
+            </div>
             <div className="lg:col-span-5 space-y-6">
               {(booking.videoUrl || booking.preview) && (
                 <div>
@@ -144,6 +176,7 @@ export default function BookPage() {
                   )}
                 </div>
               )}
+              <p className="text-base text-fog leading-relaxed">{bookPage.intake.ready}</p>
               <p className="border-l-2 border-ember pl-5 text-base text-fog leading-relaxed">
                 {bookPage.intake.safety}
               </p>

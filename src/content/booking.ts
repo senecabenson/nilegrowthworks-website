@@ -9,6 +9,11 @@
  *               for the visitor to send.
  * bookingUrl    The Cal.com booking link. Cal.com asks the intake questions, takes
  *               payment and checks the calendars. Empty = no live button.
+ * chargeAt      'booking' = people pay when they pick a time.
+ *               'after-call' = they pay after the discovery call, before the audit.
+ *               The steps, FAQ and button copy on /book all follow this.
+ * refundRule    'suggested' = shown in preview with a mark, hidden once live.
+ *               'agreed' = shown as a promise. 'off' = not shown.
  * videoUrl      Short video on why the setup questions matter. Empty = marked spot in
  *               preview, nothing at all once live.
  *
@@ -23,6 +28,8 @@ export const booking: {
   formEndpoint: string
   bookingUrl: string
   videoUrl: string
+  chargeAt: 'booking' | 'after-call'
+  refundRule: 'suggested' | 'agreed' | 'off'
   privacyUpdated: string
 } = {
   preview: true,
@@ -33,11 +40,15 @@ export const booking: {
   formEndpoint: '',
   bookingUrl: '',
   videoUrl: '',
+  chargeAt: 'booking',
+  refundRule: 'agreed',
   privacyUpdated: 'December 26, 2026',
 }
 
 /** One price only when min and max match. The copy adapts to it. */
 export const isFlatPrice = booking.minPrice === booking.maxPrice
+
+const paysAtBooking = booking.chargeAt === 'booking'
 
 export const contactTopics = [
   { id: 'full-engagement', label: 'Full Engagement' },
@@ -45,6 +56,29 @@ export const contactTopics = [
   { id: 'client-admin-autopilot', label: 'Client Admin Autopilot' },
   { id: 'something-else', label: 'Something else' },
 ] as const
+
+/**
+ * The setup questions. They go into Cal.com as booking questions, in this order.
+ * required true = needed before the call. false = it can wait until the call.
+ */
+export const intakeQuestions: { ask: string; hint: string; required: boolean; options?: string[] }[] = [
+  { ask: 'What do you sell, and what is a normal sale worth?', hint: 'A rough number works.', required: true },
+  { ask: 'Where do you keep your leads?', hint: 'The name of the CRM, a spreadsheet, a notebook, or nowhere yet.', required: true },
+  { ask: 'Where do your bookings live?', hint: 'The name of the calendar or scheduling tool.', required: true },
+  { ask: 'Where do your invoices and payments live?', hint: 'The name of the billing, card or accounting tool.', required: true },
+  {
+    ask: 'Are you able to give us view-only access to those?',
+    hint: 'The audit runs on your real numbers, so this one matters most.',
+    required: true,
+    options: ['Yes, all of them', 'Some of them', 'Not sure yet', 'No'],
+  },
+  { ask: 'Where do your calls, texts and messages land?', hint: 'Phone system, shared inbox, or your own cell.', required: false },
+  { ask: 'Where do you run ads, and who holds the account?', hint: 'You, a partner, an agency, or no ads.', required: false },
+  { ask: 'What is your website built on, and who updates it?', hint: '"No idea" is fine.', required: false },
+  { ask: 'Where do your reviews come in?', hint: 'Google, Yelp, or wherever people leave them.', required: false },
+]
+
+export const refundRuleText = `We read your answers before the call. If they show we are not able to reach the numbers the audit needs, we cancel and refund the full ${booking.priceLabel}.`
 
 export const bookPage = {
   eyebrow: 'REVENUE LEAK DIAGNOSTIC · SAN DIEGO',
@@ -54,48 +88,51 @@ export const bookPage = {
   steps: [
     {
       number: '01',
-      title: 'Pick a time and pay',
-      body: `Choose an open slot and pay ${booking.priceLabel} online. That covers the call, the audit and the report.`,
+      title: 'Pick a time',
+      body: paysAtBooking
+        ? 'Choose an open slot for your discovery call.'
+        : 'Choose an open slot for your discovery call. You pay nothing to book it.',
     },
     {
       number: '02',
-      title: 'Answer the setup questions',
-      body: 'Tell us which systems you use and where your numbers live. The better your answers, the sharper your audit.',
+      title: paysAtBooking ? 'Answer the setup questions and pay' : 'Answer the setup questions',
+      body: paysAtBooking
+        ? `Tell us where your numbers live, then pay ${booking.priceLabel} online. That covers the call, the audit and the report.`
+        : 'Tell us which systems you use and where your numbers live.',
     },
     {
       number: '03',
       title: 'Walk us through it live',
-      body: `The discovery call runs ${booking.sessionLength}. We follow one lead from first contact to repeat visit, and agree on what we need to see.`,
+      body: `The discovery call is a video call and runs ${booking.sessionLength}. You share your screen, we follow one lead from first contact to final payment, and we agree on what we need to see.`,
     },
     {
       number: '04',
       title: 'We run the audit',
-      body: 'After the call, we go through your numbers and price each leak. This starts once we have access to what we agreed on.',
+      body: paysAtBooking
+        ? 'After the call, we go through your numbers and price each leak. This starts once we have access to what we agreed on.'
+        : `If the audit fits, you pay ${booking.priceLabel} and share access to what we agreed on. Then we go through your numbers and price each leak.`,
     },
     {
       number: '05',
       title: 'Read your report',
-      body: 'The leaks, the cost of each one, and a fix list in order. Yours to keep.',
+      body: 'Your top three leaks, the cost of each one, and what to fix first. Yours to keep.',
     },
   ],
   intake: {
     eyebrow: 'BEFORE THE CALL',
-    title: 'What we ask, and why.',
-    titleAccent: 'and why.',
+    title: 'Where does your data live?',
+    titleAccent: 'live?',
     description:
-      'We ask these when you book. A leak hides in the gap between two systems, so we need to know where each piece lives. "Nowhere" and "in my head" are good answers too.',
-    questions: [
-      { ask: 'How do new customers reach you?', why: 'Phone, website, ads, referrals or walk-ins. Each door leaks in its own way.' },
-      { ask: 'Where do you track leads and customers?', why: 'A CRM, a spreadsheet, a notebook, or nowhere yet.' },
-      { ask: 'Where does your calendar live?', why: 'It shows how many leads turn into booked work.' },
-      { ask: 'What phone system do you use, and does it log missed calls?', why: 'Missed calls are the first leak we price.' },
-      { ask: 'How do you send invoices and take payments?', why: 'It shows what a customer is worth, and who comes back.' },
-      { ask: 'Who replies to new leads, and how fast?', why: 'A rough guess is fine. We check it against the data.' },
-      { ask: 'Which of these are you able to share with us?', why: 'View-only access or an export works.' },
+      'That is most of what we ask when you book. We need the name of each tool, nothing more. "A notebook" and "in my head" both count as answers.',
+    groups: [
+      { title: 'Needed before the call', required: true },
+      { title: 'Skip these if you like. They can wait until the call.', required: false },
     ],
+    ready:
+      'For the call, sit at a computer with those systems open and signed in, ready to share your screen.',
     safety:
-      'Please leave passwords out of the form. If we need access, we show you how to give view-only access on the call.',
-    videoTitle: 'Watch first: why these questions matter',
+      'Leave passwords, logins and customer lists out of the form. When we need to look at something, we show you on the call how to share it view-only.',
+    videoTitle: 'Watch first: why we ask',
   },
   faq: [
     {
@@ -105,7 +142,9 @@ export const bookPage = {
     },
     {
       question: 'How much does the Revenue Leak Diagnostic cost?',
-      answer: `The Revenue Leak Diagnostic costs ${booking.priceLabel}. ${
+      answer: `The Revenue Leak Diagnostic costs ${booking.priceLabel}, ${
+        paysAtBooking ? 'paid when you book' : 'paid after the discovery call, before the audit starts'
+      }. ${
         isFlatPrice
           ? 'That covers the discovery call, the audit and the written report.'
           : 'The size of your business and the number of systems we review set the exact price, and you see it before you pay.'
@@ -114,13 +153,23 @@ export const bookPage = {
     {
       question: 'Is this a free consultation?',
       answer:
-        'No. It is a paid audit with a written deliverable. A free call usually ends in a pitch. This ends in a report you own, with the leaks listed, a cost beside each one, and the order we would fix them in. You use it with us, with someone else, or on your own.',
+        paysAtBooking
+        ? 'No. It is a paid audit with a written deliverable. A free call usually ends in a pitch. This ends in a report you own, with your top leaks listed, a cost beside each one, and the order we would fix them in. You use it with us, with someone else, or on your own.'
+        : `The first call is free. The audit is not. We use the call to learn how your business runs and to see if the audit fits. If it does, you pay ${booking.priceLabel} and get a report you own, with your top leaks listed, a cost beside each one, and the order we would fix them in.`,
     },
     {
       question: 'What access do you need to run the audit?',
       answer:
-        'Usually your lead list or CRM, your calendar, your phone log and your sales records. View-only access or an exported file is enough, and we never ask for your password. If something is missing, we tell you on the call what the audit will not be able to show, so there are no surprises in the report.',
+        'Usually your lead list or CRM, your calendar, your phone log and your sales records. View-only access is enough, and so is an exported file with customer names taken out. We never ask for your password. If something is missing, we tell you on the call what the audit will not be able to show, so there are no surprises in the report.',
     },
+    ...(paysAtBooking && booking.refundRule === 'agreed'
+      ? [
+          {
+            question: 'What if you are not able to reach my numbers?',
+            answer: `You get your money back. ${refundRuleText}`,
+          },
+        ]
+      : []),
     {
       question: 'Who runs the session?',
       answer:
