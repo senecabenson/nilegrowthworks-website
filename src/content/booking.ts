@@ -7,13 +7,15 @@
  * minPrice/max  Used by search engines. Keep them in step with priceLabel.
  * formEndpoint  Where the contact form posts to (JSON). Empty = it opens an email
  *               for the visitor to send.
- * bookingUrl    The Cal.com booking link. Cal.com asks the intake questions, takes
- *               payment and checks the calendars. Empty = no live button.
+ * bookingUrl    The Cal.com booking link. Cal.com takes the setup answers and the payment,
+ *               and checks the calendars. Empty = no live button.
  * chargeAt      'booking' = people pay when they pick a time.
  *               'after-call' = they pay after the discovery call, before the audit.
  *               The steps, FAQ and button copy on /book all follow this.
  * refundRule    'suggested' = shown in preview with a mark, hidden once live.
  *               'agreed' = shown as a promise. 'off' = not shown.
+ * answersField  Identifier of the one Cal.com booking question that receives the setup
+ *               answers. See src/content/intake.ts for how that works.
  * videoUrl      Short video on why the setup questions matter. Empty = marked spot in
  *               preview, nothing at all once live.
  *
@@ -28,6 +30,7 @@ export const booking: {
   formEndpoint: string
   bookingUrl: string
   videoUrl: string
+  answersField: string
   chargeAt: 'booking' | 'after-call'
   refundRule: 'suggested' | 'agreed' | 'off'
   privacyUpdated: string
@@ -40,6 +43,7 @@ export const booking: {
   formEndpoint: '',
   bookingUrl: '',
   videoUrl: '',
+  answersField: 'setup-answers',
   chargeAt: 'booking',
   refundRule: 'agreed',
   privacyUpdated: 'December 26, 2026',
@@ -57,27 +61,6 @@ export const contactTopics = [
   { id: 'something-else', label: 'Something else' },
 ] as const
 
-/**
- * The setup questions. They go into Cal.com as booking questions, in this order.
- * required true = needed before the call. false = it can wait until the call.
- */
-export const intakeQuestions: { ask: string; hint: string; required: boolean; options?: string[] }[] = [
-  { ask: 'What do you sell, and what is a normal sale worth?', hint: 'A rough number works.', required: true },
-  { ask: 'Where do you keep your leads?', hint: 'The name of the CRM, a spreadsheet, a notebook, or nowhere yet.', required: true },
-  { ask: 'Where do your bookings live?', hint: 'The name of the calendar or scheduling tool.', required: true },
-  { ask: 'Where do your invoices and payments live?', hint: 'The name of the billing, card or accounting tool.', required: true },
-  {
-    ask: 'Are you able to give us view-only access to those?',
-    hint: 'The audit runs on your real numbers, so this one matters most.',
-    required: true,
-    options: ['Yes, all of them', 'Some of them', 'Not sure yet', 'No'],
-  },
-  { ask: 'Where do your calls, texts and messages land?', hint: 'Phone system, shared inbox, or your own cell.', required: false },
-  { ask: 'Where do you run ads, and who holds the account?', hint: 'You, a partner, an agency, or no ads.', required: false },
-  { ask: 'What is your website built on, and who updates it?', hint: '"No idea" is fine.', required: false },
-  { ask: 'Where do your reviews come in?', hint: 'Google, Yelp, or wherever people leave them.', required: false },
-]
-
 export const refundRuleText = `We read your answers before the call. If they show we are not able to reach the numbers the audit needs, we cancel and refund the full ${booking.priceLabel}.`
 
 export const bookPage = {
@@ -88,17 +71,15 @@ export const bookPage = {
   steps: [
     {
       number: '01',
-      title: 'Pick a time',
-      body: paysAtBooking
-        ? 'Choose an open slot for your discovery call.'
-        : 'Choose an open slot for your discovery call. You pay nothing to book it.',
+      title: 'Answer the setup questions',
+      body: 'Tap through a few questions about your business and where your numbers live. We read your answers before the call.',
     },
     {
       number: '02',
-      title: paysAtBooking ? 'Answer the setup questions and pay' : 'Answer the setup questions',
+      title: paysAtBooking ? 'Pick a time and pay' : 'Pick a time',
       body: paysAtBooking
-        ? `Tell us where your numbers live, then pay ${booking.priceLabel} online. That covers the call, the audit and the report.`
-        : 'Tell us which systems you use and where your numbers live.',
+        ? `Choose an open slot and pay ${booking.priceLabel} online. That covers the call, the audit and the report.`
+        : 'Choose an open slot for your discovery call. You pay nothing to book it.',
     },
     {
       number: '03',
@@ -123,11 +104,7 @@ export const bookPage = {
     title: 'Where does your data live?',
     titleAccent: 'live?',
     description:
-      'That is most of what we ask when you book. We need the name of each tool, nothing more. "A notebook" and "in my head" both count as answers.',
-    groups: [
-      { title: 'Needed before the call', required: true },
-      { title: 'Skip these if you like. They can wait until the call.', required: false },
-    ],
+      'Most of the setup questions come down to that. You tap the answer and tell us the name of the tool, nothing more. "Paper or in my head" is one of the choices.',
     ready:
       'For the call, sit at a computer with those systems open and signed in, ready to share your screen.',
     safety:
@@ -197,7 +174,7 @@ export const privacyPage = {
       title: 'What we collect',
       body: [
         'What you give us: your name, business name, email, and what you write in the message box.',
-        'When you book a session: the time you pick and your answers to the booking questions.',
+        'When you book a session: the time you pick and your answers to the setup questions. Your answers stay in your browser until you open our booking calendar, which receives them with your booking.',
         'The company that hosts this website keeps standard technical logs, such as your IP address and browser type, to run the site and keep it secure.',
       ],
     },

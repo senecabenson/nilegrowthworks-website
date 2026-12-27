@@ -6,7 +6,8 @@ import FaqBlock from '@/components/services/FaqBlock'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { buildBookingServiceSchema, buildBreadcrumbSchema } from '@/lib/schema'
 import { siteContent } from '@/content/site'
-import { booking, bookPage, isFlatPrice, intakeQuestions, refundRuleText } from '@/content/booking'
+import { booking, bookPage, isFlatPrice, refundRuleText } from '@/content/booking'
+import { intakeQuestions } from '@/content/intake'
 
 const breadcrumb = buildBreadcrumbSchema([
   { name: 'Home', path: '/' },
@@ -70,37 +71,21 @@ export default function BookPage() {
             <div
               className="border border-ember/40 bg-gradient-to-br from-navy-deep to-navy p-6 sm:p-8 lg:sticky lg:top-28"
             >
-              <h2 className="font-display text-3xl text-mist">Pick your time.</h2>
+              <h2 className="font-display text-3xl text-mist">Ready to book?</h2>
               <p className="mt-4 text-body text-fog leading-relaxed">
-                {booking.chargeAt === 'booking' ? (
-                  <>
-                    The button opens our calendar. You choose a slot, answer a few questions, and pay{' '}
-                    {booking.priceLabel}.
-                  </>
-                ) : (
-                  <>
-                    The button opens our calendar. You choose a slot and answer a few questions. You
-                    pay {booking.priceLabel} after the call, and only if you want the audit.
-                  </>
-                )}
+                {booking.chargeAt === 'booking'
+                  ? `Answer the setup questions, mostly taps. Then choose a slot and pay ${booking.priceLabel}.`
+                  : `Answer the setup questions, mostly taps. Then choose a slot. You pay ${booking.priceLabel} after the call, and only if you want the audit.`}
               </p>
               <div className="mt-8">
-                {booking.bookingUrl ? (
-                  <MagneticButton href={booking.bookingUrl}>See open times</MagneticButton>
+                {booking.bookingUrl || booking.preview ? (
+                  <MagneticButton href="/book/start" className="min-h-[52px]">
+                    Start booking
+                  </MagneticButton>
                 ) : (
-                  <>
-                    <span
-                      aria-disabled="true"
-                      className="inline-flex items-center min-h-[48px] bg-ember/60 text-ink font-semibold text-sm uppercase tracking-wider px-6 py-3 rounded-sm cursor-not-allowed"
-                    >
-                      See open times
-                    </span>
-                    <p className="mt-4 border border-teal/60 bg-teal/10 px-4 py-3 text-sm text-mist">
-                      {booking.preview
-                        ? 'Placeholder. The Cal.com link goes on this button, and nothing is booked or charged yet.'
-                        : `Online booking opens soon. Email ${siteContent.organization.email} to set up a session.`}
-                    </p>
-                  </>
+                  <p className="text-base text-mist">
+                    Online booking opens soon. Email {siteContent.organization.email} to set up a session.
+                  </p>
                 )}
               </div>
               {showRefundRule && (
@@ -141,41 +126,16 @@ export default function BookPage() {
           />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
             <div className="lg:col-span-7">
-              {bookPage.intake.groups.map((group) => (
-                <div key={group.title} className="mb-10 last:mb-0">
-                  <h3 className="text-base font-semibold text-ember">{group.title}</h3>
-                  <dl className="mt-4">
-                    {intakeQuestions
-                      .filter((q) => q.required === group.required)
-                      .map((q) => (
-                        <div key={q.ask} className="border-t border-mist/10 py-4">
-                          <dt className="text-lg font-semibold text-mist">{q.ask}</dt>
-                          <dd className="mt-1 text-base text-fog leading-relaxed">{q.hint}</dd>
-                        </div>
-                      ))}
-                  </dl>
-                </div>
-              ))}
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8">
+                {intakeQuestions.map((q) => (
+                  <li key={q.id} className="border-t border-mist/10 py-4 text-base text-mist leading-relaxed">
+                    {q.ask}
+                    {!q.required && <span className="block text-sm text-slate">You can skip this one</span>}
+                  </li>
+                ))}
+              </ul>
             </div>
             <div className="lg:col-span-5 space-y-6">
-              {(booking.videoUrl || booking.preview) && (
-                <div>
-                  <h3 className="font-display text-xl text-mist">{bookPage.intake.videoTitle}</h3>
-                  {booking.videoUrl ? (
-                    <video
-                      controls
-                      preload="none"
-                      src={booking.videoUrl}
-                      aria-label={bookPage.intake.videoTitle}
-                      className="mt-4 w-full aspect-video bg-ink"
-                    />
-                  ) : (
-                    <p className="mt-4 flex aspect-video items-center justify-center border border-dashed border-teal/60 bg-teal/10 p-6 text-center text-sm text-mist">
-                      Placeholder. Your short video goes here.
-                    </p>
-                  )}
-                </div>
-              )}
               <p className="text-base text-fog leading-relaxed">{bookPage.intake.ready}</p>
               <p className="border-l-2 border-ember pl-5 text-base text-fog leading-relaxed">
                 {bookPage.intake.safety}
