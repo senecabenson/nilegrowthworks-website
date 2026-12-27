@@ -14,6 +14,8 @@
  * chargeAt      'booking' = people pay when they pick a time.
  *               'after-call' = they pay after the discovery call, before the audit.
  *               The steps, FAQ and button copy on /book all follow this.
+ * cancelDays    Business days before the call that a cancellation still gets a refund. Cal.com
+ *               does the refund, so keep this the same as the refund policy on that link.
  * refundRule    'suggested' = shown in preview with a mark, hidden once live.
  *               'agreed' = shown as a promise. 'off' = not shown.
  * answersField  Identifier of the one Cal.com booking question that receives the setup
@@ -35,6 +37,7 @@ export const booking: {
   videoUrl: string
   answersField: string
   chargeAt: 'booking' | 'after-call'
+  cancelDays: number
   refundRule: 'suggested' | 'agreed' | 'off'
   privacyUpdated: string
 } = {
@@ -45,10 +48,11 @@ export const booking: {
   sessionLength: '60 to 90 minutes',
   formEndpoint: '',
   bookingUrl: 'https://cal.com/nilegrowthworks/revenue-leak-diagnostic',
-  paymentReady: false,
+  paymentReady: true,
   videoUrl: '',
   answersField: 'setup-answers',
   chargeAt: 'booking',
+  cancelDays: 2,
   refundRule: 'agreed',
   privacyUpdated: 'December 26, 2026',
 }
@@ -69,7 +73,9 @@ export const contactTopics = [
   { id: 'something-else', label: 'Something else' },
 ] as const
 
-export const refundRuleText = `We read your answers before the call. If they show we are not able to reach the numbers the audit needs, we cancel and refund the full ${booking.priceLabel}.`
+export const refundRuleText = `We read your answers before the call. If they show we can't reach the numbers the audit needs, we cancel and refund the full ${booking.priceLabel}.`
+
+export const cancelRuleText = `Cancel at least ${booking.cancelDays} business days before your call and you get the full ${booking.priceLabel} back. After that, the fee isn't refunded.`
 
 export const bookPage = {
   eyebrow: 'REVENUE LEAK DIAGNOSTIC · SAN DIEGO',
@@ -147,10 +153,13 @@ export const bookPage = {
       answer:
         'Usually your lead list or CRM, your calendar, your phone log and your sales records. View-only access is enough, and so is an exported file with customer names taken out. We never ask for your password. If something is missing, we tell you on the call what the audit will not be able to show, so there are no surprises in the report.',
     },
+    ...(paysAtBooking
+      ? [{ question: 'What if I need to cancel?', answer: cancelRuleText }]
+      : []),
     ...(paysAtBooking && booking.refundRule === 'agreed'
       ? [
           {
-            question: 'What if you are not able to reach my numbers?',
+            question: 'What if you can\'t reach my numbers?',
             answer: `You get your money back. ${refundRuleText}`,
           },
         ]

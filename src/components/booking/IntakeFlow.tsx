@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/cn'
-import { booking, bookingOpen, bookPage, refundRuleText } from '@/content/booking'
+import { booking, bookingOpen, bookPage, cancelRuleText, refundRuleText } from '@/content/booking'
 import {
   DETAIL_MAX,
   bookingLink,
@@ -270,14 +270,17 @@ export default function IntakeFlow() {
                 )
               })}
             </dl>
-            {booking.chargeAt === 'booking' && booking.refundRule === 'agreed' && (
-              <p className="mt-6 text-base text-fog leading-relaxed">{refundRuleText}</p>
+            {booking.chargeAt === 'booking' && (
+              <div className="mt-6 space-y-3 text-base text-fog leading-relaxed">
+                {booking.refundRule === 'agreed' && <p>{refundRuleText}</p>}
+                <p>{cancelRuleText}</p>
+              </div>
             )}
             {!bookingOpen && booking.preview && (
               <div className="mt-6 border border-teal/60 bg-teal/10 px-4 py-4 text-base text-mist">
                 <p>
-                  Preview. Once Cal.com takes the payment, the button below opens your calendar with
-                  these answers filled in. Nothing is booked, charged or sent yet. This is what you&apos;ll read
+                  Preview. Once the site is live, the button below opens your calendar with these
+                  answers filled in. Nothing is booked, charged or sent yet. This is what you&apos;ll read
                   before the call:
                 </p>
                 <pre className="mt-3 whitespace-pre-wrap break-words font-sans text-sm text-fog">

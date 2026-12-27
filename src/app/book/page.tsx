@@ -6,7 +6,7 @@ import FaqBlock from '@/components/services/FaqBlock'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { buildBookingServiceSchema, buildBreadcrumbSchema } from '@/lib/schema'
 import { siteContent } from '@/content/site'
-import { booking, bookingOpen, bookPage, isFlatPrice, refundRuleText } from '@/content/booking'
+import { booking, bookingOpen, bookPage, cancelRuleText, isFlatPrice, refundRuleText } from '@/content/booking'
 import { intakeQuestions } from '@/content/intake'
 
 const breadcrumb = buildBreadcrumbSchema([
@@ -97,6 +97,9 @@ export default function BookPage() {
                     </p>
                   )}
                 </div>
+              )}
+              {booking.chargeAt === 'booking' && (
+                <p className="mt-4 text-base text-fog leading-relaxed">{cancelRuleText}</p>
               )}
               <p className="mt-6 text-sm text-slate">
                 Not ready?{' '}
