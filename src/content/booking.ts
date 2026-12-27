@@ -12,7 +12,7 @@
  * paymentReady  Set to true once Cal.com charges the price on that link. Until then the
  *               link takes free bookings, so the site keeps the button off.
  * chargeAt      'booking' = people pay when they pick a time.
- *               'after-call' = they pay after the discovery call, before the audit.
+ *               'after-call' = they pay after the call, before the audit.
  *               The steps, FAQ and button copy on /book all follow this.
  * cancelDays    Business days before the call that a cancellation still gets a refund. Cal.com
  *               does the refund, so keep this the same as the refund policy on that link.
@@ -73,15 +73,33 @@ export const contactTopics = [
   { id: 'something-else', label: 'Something else' },
 ] as const
 
-export const refundRuleText = `We read your answers before the call. If they show we can't reach the numbers the audit needs, we cancel and refund the full ${booking.priceLabel}.`
+/**
+ * The three ways a client gets the money back, in the order they come up. They show
+ * together on the booking card, the last form screen and in the FAQ, so keep them in step.
+ */
+export const refundRules = [
+  {
+    when: "If we can't reach your numbers",
+    text: `We read your answers before the call. If they show we can't reach the numbers the audit needs, we cancel and refund the full ${booking.priceLabel}.`,
+  },
+  {
+    when: 'If you need to cancel',
+    text: `Cancel at least ${booking.cancelDays} business days before your call and you get the full ${booking.priceLabel} back. If you cancel later than that, the fee isn't refunded.`,
+  },
+  {
+    when: "If it isn't a good fit",
+    text: `If we find on the call that this isn't a good fit, I'll refund your ${booking.priceLabel} in full before the audit starts.`,
+  },
+]
 
-export const cancelRuleText = `Cancel at least ${booking.cancelDays} business days before your call and you get the full ${booking.priceLabel} back. After that, the fee isn't refunded.`
+export const showRefundRules =
+  booking.chargeAt === 'booking' && (booking.refundRule === 'agreed' || (booking.refundRule === 'suggested' && booking.preview))
 
 export const bookPage = {
   eyebrow: 'REVENUE LEAK DIAGNOSTIC · SAN DIEGO',
   title: 'Book your',
   titleAccent: 'Revenue Leak Diagnostic.',
-  intro: 'Find out where your service business loses revenue, what each leak costs, and which one to fix first. You get a live discovery call, an audit of your real numbers, and a written report.',
+  intro: 'Find out where your service business loses revenue, what each leak costs, and which one to fix first. You get a live working session by video, an audit of your real numbers, and a written report.',
   steps: [
     {
       number: '01',
@@ -93,12 +111,12 @@ export const bookPage = {
       title: paysAtBooking ? 'Pick a time and pay' : 'Pick a time',
       body: paysAtBooking
         ? `Choose an open slot and pay ${booking.priceLabel} online. That covers the call, the audit and the report.`
-        : 'Choose an open slot for your discovery call. You pay nothing to book it.',
+        : 'Choose an open slot for your call. You pay nothing to book it.',
     },
     {
       number: '03',
       title: 'Walk us through it live',
-      body: `The discovery call is a video call and runs ${booking.sessionLength}. You share your screen, we follow one lead from first contact to final payment, and we agree on what we need to see.`,
+      body: `This is a live working session by video, and it runs ${booking.sessionLength}. You share your screen, we follow one lead from first contact to final payment, and we agree on what we need to see.`,
     },
     {
       number: '04',
@@ -129,15 +147,15 @@ export const bookPage = {
     {
       question: 'What happens after I book?',
       answer:
-        'You get a confirmation by email with the time of your discovery call. We read your setup answers first, so the call starts with your business and not with introductions. On the call we agree on which records we need. The audit starts once we have them, and your written report follows.',
+        'You get a confirmation by email with the time of your call. We read your setup answers first, so the call starts with your business and not with introductions. On the call we agree on which records we need. The audit starts once we have them, and your written report follows.',
     },
     {
       question: 'How much does the Revenue Leak Diagnostic cost?',
       answer: `The Revenue Leak Diagnostic costs ${booking.priceLabel}, ${
-        paysAtBooking ? 'paid when you book' : 'paid after the discovery call, before the audit starts'
+        paysAtBooking ? 'paid when you book' : 'paid after the call, before the audit starts'
       }. ${
         isFlatPrice
-          ? 'That covers the discovery call, the audit and the written report.'
+          ? 'That covers the live working session, the audit and the written report.'
           : 'The size of your business and the number of systems we review set the exact price, and you see it before you pay.'
       } If you move into a Full Engagement afterward, the fee is credited toward your setup. If you stop after the report, you owe nothing more.`,
     },
@@ -153,14 +171,11 @@ export const bookPage = {
       answer:
         'Usually your lead list or CRM, your calendar, your phone log and your sales records. View-only access is enough, and so is an exported file with customer names taken out. We never ask for your password. If something is missing, we tell you on the call what the audit will not be able to show, so there are no surprises in the report.',
     },
-    ...(paysAtBooking
-      ? [{ question: 'What if I need to cancel?', answer: cancelRuleText }]
-      : []),
-    ...(paysAtBooking && booking.refundRule === 'agreed'
+    ...(showRefundRules
       ? [
           {
-            question: 'What if you can\'t reach my numbers?',
-            answer: `You get your money back. ${refundRuleText}`,
+            question: 'When do I get my money back?',
+            answer: `There are three ways, and each one is a full refund. ${refundRules.map((rule) => rule.text).join(' ')}`,
           },
         ]
       : []),

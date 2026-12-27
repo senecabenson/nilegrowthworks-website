@@ -2,21 +2,18 @@ import Link from 'next/link'
 import MagneticButton from '@/components/ui/MagneticButton'
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
 import SectionHeading from '@/components/ui/SectionHeading'
+import RefundRules from '@/components/booking/RefundRules'
 import FaqBlock from '@/components/services/FaqBlock'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { buildBookingServiceSchema, buildBreadcrumbSchema } from '@/lib/schema'
 import { siteContent } from '@/content/site'
-import { booking, bookingOpen, bookPage, cancelRuleText, isFlatPrice, refundRuleText } from '@/content/booking'
+import { booking, bookingOpen, bookPage, isFlatPrice, showRefundRules } from '@/content/booking'
 import { intakeQuestions } from '@/content/intake'
 
 const breadcrumb = buildBreadcrumbSchema([
   { name: 'Home', path: '/' },
   { name: 'Book', path: '/book' },
 ])
-
-const showRefundRule =
-  booking.chargeAt === 'booking' &&
-  (booking.refundRule === 'agreed' || (booking.refundRule === 'suggested' && booking.preview))
 
 export default function BookPage() {
   const diagnostic = siteContent.services.tiers[0]
@@ -88,19 +85,7 @@ export default function BookPage() {
                   </p>
                 )}
               </div>
-              {showRefundRule && (
-                <div className="mt-6 text-base text-fog leading-relaxed">
-                  <p>{refundRuleText}</p>
-                  {booking.refundRule === 'suggested' && (
-                    <p className="mt-3 border border-teal/60 bg-teal/10 px-4 py-3 text-sm text-mist">
-                      Suggested refund rule, not agreed yet. It stays off the live page until you say yes.
-                    </p>
-                  )}
-                </div>
-              )}
-              {booking.chargeAt === 'booking' && (
-                <p className="mt-4 text-base text-fog leading-relaxed">{cancelRuleText}</p>
-              )}
+              {showRefundRules && <RefundRules className="mt-8" />}
               <p className="mt-6 text-sm text-slate">
                 Not ready?{' '}
                 <Link href="/contact" className="text-fog underline underline-offset-4 hover:text-mist">

@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/cn'
-import { booking, bookingOpen, bookPage, cancelRuleText, refundRuleText } from '@/content/booking'
+import RefundRules from '@/components/booking/RefundRules'
+import { booking, bookingOpen, bookPage, showRefundRules } from '@/content/booking'
 import {
   DETAIL_MAX,
   bookingLink,
@@ -270,12 +271,7 @@ export default function IntakeFlow() {
                 )
               })}
             </dl>
-            {booking.chargeAt === 'booking' && (
-              <div className="mt-6 space-y-3 text-base text-fog leading-relaxed">
-                {booking.refundRule === 'agreed' && <p>{refundRuleText}</p>}
-                <p>{cancelRuleText}</p>
-              </div>
-            )}
+            {showRefundRules && <RefundRules className="mt-8" />}
             {!bookingOpen && booking.preview && (
               <div className="mt-6 border border-teal/60 bg-teal/10 px-4 py-4 text-base text-mist">
                 <p>
