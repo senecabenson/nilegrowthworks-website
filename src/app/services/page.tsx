@@ -62,7 +62,7 @@ export default function ServicesPage() {
                   </div>
                 </dl>
               </div>
-              <div className="paper contents min-w-0 self-start">
+              <div className="paper sheet min-w-0 self-start">
                 <h4 className="paper-title">What&rsquo;s included</h4>
                 <ul>
                   {tier.bullets.map((bullet) => (

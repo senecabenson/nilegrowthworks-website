@@ -132,11 +132,12 @@
   .byline blockquote { font: 400 italic clamp(1.4rem, 2.6vw, 2rem)/1.25 var(--serif); }
   .byline figcaption { margin-top: 14px; font: 600 14px/1.5 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 
-  /* Report contents and rate card */
-  .contents { padding: 28px 24px; }
-  .contents ol { counter-reset: c; }
-  .contents ol li { counter-increment: c; display: grid; grid-template-columns: 1.2em minmax(0, 1fr); gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--rule); font-size: 16px; }
-  .contents ol li::before { content: counter(c); font: 600 15px/1.6 var(--sans); color: var(--muted); }
+  /* A padded sheet of paper with a numbered list, and the rate card.
+     Do not name this .contents: Tailwind has a .contents utility that stops the box from being drawn. */
+  .sheet { padding: 28px 24px; }
+  .sheet ol { counter-reset: c; }
+  .sheet ol li { counter-increment: c; display: grid; grid-template-columns: 1.2em minmax(0, 1fr); gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--rule); font-size: 16px; }
+  .sheet ol li::before { content: counter(c); font: 600 15px/1.6 var(--sans); color: var(--muted); }
   .rates { width: 100%; border-collapse: collapse; border-top: 2px solid var(--fg); }
   .rates caption { text-align: left; padding-bottom: 12px; }
   .rates th, .rates td { text-align: left; vertical-align: top; padding: 18px 16px 18px 0; border-bottom: 1px solid var(--rule); font-size: 16px; }

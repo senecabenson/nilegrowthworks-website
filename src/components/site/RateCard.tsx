@@ -2,7 +2,7 @@ import { siteContent } from '@/content/site'
 
 export function ReportContents() {
   return (
-    <div className="paper contents">
+    <div className="paper sheet">
       <h3 className="paper-title">What&rsquo;s in the report</h3>
       <ol>
         {siteContent.report.map((item) => (
