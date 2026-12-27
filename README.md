@@ -1,6 +1,13 @@
 # NILE GrowthWorks Website
 
-Marketing site for NILE GrowthWorks — built with Next.js 14 App Router + Tailwind CSS + Framer Motion.
+Marketing site for NILE GrowthWorks, built with Next.js 14 App Router and Tailwind CSS.
+
+## Where things live
+
+- `src/content/` holds every word, price and preset. Start there for copy changes.
+- `src/content/booking.ts` holds the booking price, link and refund rules.
+- `src/components/site/` holds the shared page pieces. `src/app/globals.css` holds the light and dark tokens.
+- Vercel previews switch booking and the contact form off. To see that locally: `SITE_PREVIEW=1 npm run build && npm start`
 
 ## E2E Testing
 

@@ -1,0 +1,24 @@
+import { cn } from '@/lib/cn'
+import { booking, refundRules } from '@/content/booking'
+
+/** The refund rules, side by side with nothing hidden, wherever someone is about to pay. */
+export default function RefundRules({ className }: { className?: string }) {
+  return (
+    <div className={cn('border-t border-rule pt-6', className)}>
+      <h2 className="text-lg font-semibold text-fg">When you get your {booking.priceLabel} back</h2>
+      {booking.refundRule === 'suggested' && (
+        <p className="mt-3 border border-accent bg-alt px-4 py-3 text-sm text-fg">
+          Suggested rules, not agreed yet. They stay off the live page until you say yes.
+        </p>
+      )}
+      <dl className="mt-4 space-y-4">
+        {refundRules.map((rule) => (
+          <div key={rule.when}>
+            <dt className="text-base font-semibold text-fg">{rule.when}</dt>
+            <dd className="mt-1 text-base text-fg leading-relaxed">{rule.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  )
+}

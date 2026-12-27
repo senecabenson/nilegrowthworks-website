@@ -32,11 +32,10 @@ export default async function Image() {
           NILE GROWTHWORKS
         </div>
         <div style={{ display: 'flex', fontSize: 76, fontWeight: 700, marginTop: 24, lineHeight: 1.05 }}>
-          {siteContent.hero.title}{' '}
-          <span style={{ color: '#D6B53A', marginLeft: 20 }}>{siteContent.hero.titleAccent}</span>
+          {siteContent.footer.tagline}
         </div>
         <div style={{ fontSize: 32, marginTop: 32, color: '#D6D9DB', maxWidth: 900 }}>
-          {siteContent.hero.subhead}
+          {'We find where a service business leaks revenue, then build the systems that stop it.'}
         </div>
       </div>
     ),

@@ -39,7 +39,7 @@ export async function run(stagehand: InstanceType<typeof Stagehand>): Promise<{ 
   // ── 3. Tier prices ────────────────────────────────────────────────────────
   // Tier 1 price
   if (!pageText.includes('$500') && !pageText.includes('500')) {
-    failures.push('Tier 1 price ($500–$750) not visible on services page')
+    failures.push('Tier 1 price ($500 flat) not visible on services page')
   }
   // Tier 2 price
   if (!pageText.includes('$5,000') && !pageText.includes('5,000') && !pageText.includes('5K')) {
@@ -53,15 +53,15 @@ export async function run(stagehand: InstanceType<typeof Stagehand>): Promise<{ 
   const fullPageText = await page.evaluate(() => document.body.innerText)
   const fullPageTextUpper = fullPageText.toUpperCase()
 
-  // Check comparison table rows (case-insensitive — table may render in ALL CAPS)
-  for (const row of siteContent.services.comparison.rows) {
-    if (!fullPageTextUpper.includes(row.label.toUpperCase())) {
-      failures.push(`Comparison table row "${row.label}" not visible on services page`)
+  // Check rate table columns (case-insensitive)
+  for (const head of ['What you get', 'Timeline', 'Price', 'Not for']) {
+    if (!fullPageTextUpper.includes(head.toUpperCase())) {
+      failures.push(`Rate table column "${head}" not visible on services page`)
     }
   }
 
   // ── 5. FinalCTA ───────────────────────────────────────────────────────────
-  const hasFinalCta = fullPageText.includes('revenue is leaking') || fullPageText.includes('Book a Diagnostic')
+  const hasFinalCta = fullPageText.includes('revenue is leaking') || fullPageText.includes('Book the Diagnostic')
   if (!hasFinalCta) {
     failures.push('FinalCTA not found on services page')
   }
