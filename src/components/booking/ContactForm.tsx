@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import MagneticButton from '@/components/ui/MagneticButton'
 import { cn } from '@/lib/cn'
 import { siteContent } from '@/content/site'
 import { booking, contactTopics } from '@/content/booking'
@@ -13,8 +12,8 @@ const EMAIL = siteContent.organization.email
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 const fieldStyles = cn(
-  'w-full bg-navy-deep border border-mist/25 text-mist px-4 py-3 text-base font-sans rounded-none',
-  'placeholder:text-slate focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember',
+  'w-full bg-field border border-fg text-fg px-4 py-3 text-base font-sans',
+  'placeholder:text-muted focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold',
   'transition-colors duration-200'
 )
 
@@ -33,13 +32,13 @@ function Field({
 }) {
   return (
     <div className="space-y-2">
-      <label htmlFor={id} className="block text-sm text-mist font-semibold">
+      <label htmlFor={id} className="block text-sm text-fg font-semibold">
         {label}
-        {optional && <span className="ml-2 font-normal text-slate">Optional</span>}
+        {optional && <span className="ml-2 font-normal text-muted">Optional</span>}
       </label>
       {children}
       {error && (
-        <p id={`${id}-error`} className="text-sm text-red-300">
+        <p id={`${id}-error`} className="text-sm text-danger">
           {error}
         </p>
       )}
@@ -157,17 +156,17 @@ export default function ContactForm() {
   if (status === 'preview') {
     return (
       <div ref={resultRef} tabIndex={-1} role="status" className="space-y-5 focus:outline-none">
-        <h2 className="font-display text-3xl text-mist">Preview only. Nothing was sent.</h2>
-        <p className="text-body text-fog">
+        <h2 className="font-display text-3xl text-fg">Preview only. Nothing was sent.</h2>
+        <p className="text-[17px] text-fg">
           Once this page is live, this is what lands in the NILE inbox:
         </p>
-        <pre className="whitespace-pre-wrap break-words border border-mist/10 bg-ink/40 p-4 font-sans text-sm text-mist">
+        <pre className="whitespace-pre-wrap break-words border border-rule bg-alt p-4 font-sans text-sm text-fg">
           {`${subject}\n\n${summary}`}
         </pre>
         <button
           type="button"
           onClick={() => setStatus('idle')}
-          className="min-h-[44px] text-sm text-fog underline underline-offset-4 hover:text-mist"
+          className="min-h-[44px] text-sm text-fg underline underline-offset-4 hover:text-fg"
         >
           Back to the form
         </button>
@@ -178,8 +177,8 @@ export default function ContactForm() {
   if (status === 'sent') {
     return (
       <div ref={resultRef} tabIndex={-1} role="status" className="space-y-5 focus:outline-none">
-        <h2 className="font-display text-3xl text-mist">Got it, {values.name.trim().split(' ')[0]}.</h2>
-        <p className="text-body text-fog">
+        <h2 className="font-display text-3xl text-fg">Got it, {values.name.trim().split(' ')[0]}.</h2>
+        <p className="text-[17px] text-fg">
           We reply to {values.email.trim()}. If you do not see it, check your spam folder or email{' '}
           {EMAIL}.
         </p>
@@ -190,21 +189,23 @@ export default function ContactForm() {
   if (status === 'email') {
     return (
       <div ref={resultRef} tabIndex={-1} role="status" className="space-y-5 focus:outline-none">
-        <h2 className="font-display text-3xl text-mist">One more step: press send.</h2>
-        <p className="text-body text-fog">
+        <h2 className="font-display text-3xl text-fg">One more step: press send.</h2>
+        <p className="text-[17px] text-fg">
           Your email app should be open with your answers filled in. Nothing reaches us until you
           send that email.
         </p>
-        <p className="text-body text-fog">
+        <p className="text-[17px] text-fg">
           Nothing opened? Copy your answers and email them to{' '}
-          <span className="text-mist font-semibold break-words">{EMAIL}</span>.
+          <span className="text-fg font-semibold break-words">{EMAIL}</span>.
         </p>
         <div className="flex flex-wrap items-center gap-4">
-          <MagneticButton onClick={copySummary}>{copied ? 'Copied' : 'Copy my answers'}</MagneticButton>
+          <button type="button" onClick={copySummary} className="btn">
+            {copied ? 'Copied' : 'Copy my answers'}
+          </button>
           <button
             type="button"
             onClick={() => setStatus('idle')}
-            className="min-h-[44px] text-sm text-fog underline underline-offset-4 hover:text-mist"
+            className="min-h-[44px] text-sm text-fg underline underline-offset-4 hover:text-fg"
           >
             Change my answers
           </button>
@@ -221,7 +222,7 @@ export default function ContactForm() {
   return (
     <form ref={formRef} onSubmit={handleSubmit} noValidate className="space-y-6">
       {booking.preview && (
-        <p className="border border-teal/60 bg-teal/10 px-4 py-3 text-sm text-mist">
+        <p className="border border-accent bg-alt px-4 py-3 text-sm text-fg">
           Preview. This form does not send anything yet.
         </p>
       )}
@@ -309,7 +310,7 @@ export default function ContactForm() {
       </div>
 
       {status === 'error' && (
-        <p role="alert" className="border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+        <p role="alert" className="border border-danger bg-alt px-4 py-3 text-sm text-danger">
           That did not go through, and your answers are still here. Try again, or{' '}
           <a href={mailtoHref} className="underline underline-offset-4">
             send them by email
@@ -322,13 +323,13 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={status === 'sending'}
-          className="w-full min-h-[48px] bg-ember text-ink font-semibold text-sm uppercase tracking-wider px-6 py-3 rounded-sm hover:bg-ember-soft transition-colors disabled:opacity-60"
+          className="btn w-full disabled:opacity-60"
         >
           {status === 'sending' ? 'Sending...' : 'Send my message'}
         </button>
-        <p className="text-sm text-slate">
+        <p className="text-sm text-muted">
           We use this to reply to you. Read the{' '}
-          <Link href="/privacy" className="text-fog underline underline-offset-4 hover:text-mist">
+          <Link href="/privacy" className="text-fg underline underline-offset-4 hover:text-fg">
             privacy page
           </Link>
           .

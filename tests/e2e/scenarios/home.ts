@@ -27,7 +27,7 @@ export async function run(stagehand: InstanceType<typeof Stagehand>): Promise<{ 
   // ── 1. Hero content — DOM-based ────────────────────────────────────────────
   const heroContent = await page.evaluate(() => {
     const eyebrow = Array.from(document.querySelectorAll('p, span')).find(
-      (el) => el.textContent?.includes('REVENUE OPERATIONS')
+      (el) => /^revenue operations/i.test(el.textContent?.trim() ?? '')
     )
     const h1 = document.querySelector('h1')
     return {
@@ -41,18 +41,17 @@ export async function run(stagehand: InstanceType<typeof Stagehand>): Promise<{ 
   }
   if (!heroContent.headline) {
     failures.push('H1 headline not found in DOM')
-  } else if (!heroContent.headline.toLowerCase().includes('build it')) {
+  } else if (!heroContent.headline.toLowerCase().includes('build it so it runs')) {
     failures.push(`H1 headline doesn't contain "Build it": "${heroContent.headline}"`)
   }
 
   // Check subhead via text search
   const subheadVisible = await page.evaluate(() => {
     const text = document.body.innerText
-    return text.includes('We find where your revenue is leaking') ||
-           text.includes('revenue is leaking')
+    return text.includes('We find where revenue leaks')
   })
   if (!subheadVisible) {
-    failures.push('Hero subhead "We find where your revenue is leaking" not visible')
+    failures.push('Hero intro "We find where revenue leaks" not visible')
   }
 
   // ── 2. Scroll page ─────────────────────────────────────────────────────────
@@ -67,10 +66,11 @@ export async function run(stagehand: InstanceType<typeof Stagehand>): Promise<{ 
   const rgbMatch = bodyBg.match(/rgb\((\d+),\s*(\d+),\s*(\d+)\)/)
   if (rgbMatch) {
     const [, r, g, b] = rgbMatch.map(Number)
-    // Ink = rgb(20, 20, 20) or navy = rgb(26, 39, 68) — both are dark
-    const isDark = r < 50 && g < 60 && b < 90
-    if (!isDark) {
-      failures.push(`Body background is not dark ink/navy: ${bodyBg}`)
+    // Mist in light mode, ink in dark mode
+    const isMist = r === 240 && g === 241 && b === 242
+    const isInk = r === 20 && g === 20 && b === 20
+    if (!isMist && !isInk) {
+      failures.push(`Body background is not mist or ink: ${bodyBg}`)
     }
   }
 
@@ -134,18 +134,18 @@ export async function run(stagehand: InstanceType<typeof Stagehand>): Promise<{ 
     }
   }
 
-  // ── 7. Approach steps ────────────────────────────────────────────────────
-  const approachSteps = siteContent.approach.steps.map((s) => s.title)
-  for (const step of approachSteps) {
+  // ── 7. Timeline steps ────────────────────────────────────────────────────
+  const timelineSteps = siteContent.timeline.map((s) => s.title)
+  for (const step of timelineSteps) {
     if (!pageText.includes(step)) {
-      failures.push(`Approach step "${step}" not visible on home page`)
+      failures.push(`Timeline step "${step}" not visible on home page`)
     }
   }
 
-  // ── 8. Leak viz stage labels ─────────────────────────────────────────────
-  for (const stage of siteContent.leak.stages) {
-    if (!pageText.includes(stage.label)) {
-      failures.push(`Leak stage "${stage.label}" not visible on home page`)
+  // ── 8. The three leak lines ─────────────────────────────────────────────
+  for (const line of siteContent.leaks.lines) {
+    if (!pageText.includes(line.title)) {
+      failures.push(`Leak line "${line.title}" not visible on home page`)
     }
   }
 

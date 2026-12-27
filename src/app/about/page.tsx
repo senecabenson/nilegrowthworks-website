@@ -1,76 +1,106 @@
-import RevealOnScroll from '@/components/ui/RevealOnScroll'
-import SectionHeading from '@/components/ui/SectionHeading'
-import { BrandStory } from '@/components/about/BrandStory'
-import { FounderStory } from '@/components/about/FounderStory'
-import { ProofStrip } from '@/components/about/ProofStrip'
-import { ValuesGrid } from '@/components/about/ValuesGrid'
-import { FinalCTA } from '@/components/home/FinalCTA'
-import { siteContent } from '@/content/site'
+import { JsonLd } from '@/components/seo/JsonLd'
+import { PageHero } from '@/components/site/PageHero'
+import { Section } from '@/components/site/Section'
+import { Receipts } from '@/components/site/Receipts'
+import { BookCta } from '@/components/site/BookCta'
+import { SITE_UPDATED, siteContent } from '@/content/site'
+import { buildAboutSchema, buildBreadcrumbSchema } from '@/lib/schema'
+import { pageMetadata } from '@/lib/metadata'
+
+export const metadata = pageMetadata({
+  title: 'About Seneca Benson and NILE GrowthWorks · San Diego',
+  description:
+    'NILE GrowthWorks was founded by Seneca Benson in San Diego. We find where service businesses doing $500K to $5M leak revenue, then build the fix.',
+  path: '/about',
+})
 
 export default function AboutPage() {
-  const { partnership } = siteContent.about
+  const { founderStory, values, partnership } = siteContent.about
 
   return (
     <>
-      {/* Hero */}
-      <section className="pt-20 pb-12 md:pt-40 md:pb-28 bg-navy relative">
-        <div className="container-x">
-          <RevealOnScroll>
-            <div className="max-w-4xl">
-              <p className="text-eyebrow font-sans uppercase tracking-[0.3em] text-teal">
-                ABOUT
+      <JsonLd data={buildBreadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }])} />
+      <JsonLd data={buildAboutSchema(SITE_UPDATED)} />
+
+      <PageHero
+        label="About"
+        title="We build what we wish"
+        accent="we'd had."
+        lede="NILE GrowthWorks is a revenue operations and automation firm in San Diego, founded by Seneca Benson. We find where service businesses leak revenue, then build the systems that stop it."
+        updated={SITE_UPDATED}
+      />
+
+      <Section tone="alt" label="Founder" title="Who runs NILE GrowthWorks?">
+        <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
+          <blockquote className="font-display text-[clamp(1.5rem,2.8vw,2.2rem)] italic leading-tight text-gold">
+            &ldquo;{founderStory.pullQuote}&rdquo;
+          </blockquote>
+          <div className="max-w-2xl space-y-5">
+            {founderStory.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      <Section
+        tone="navy"
+        label="Receipts"
+        title="What has the founder built before?"
+        lede="Not theory. Work from real operating environments."
+      >
+        <Receipts />
+      </Section>
+
+      <Section label="The name" title="What does NILE stand for?">
+        <div className="ledger ledger-two">
+          <div>
+            <h3 className="t">Next In Line.</h3>
+            <div className="space-y-4">
+              <p>
+                NILE stands for Next In Line Enterprises. The name comes from a deeply personal belief: anyone who
+                dedicates themselves, puts their mind to it, and pursues something of greatness is next in line to break
+                through. It&rsquo;s not a question of if. It&rsquo;s a question of when.
               </p>
-              <h1 className="mt-6 font-display text-h1 text-mist leading-[1.02] text-balance">
-                We build what we wish{' '}
-                <em className="italic font-light text-ember">
-                  we&rsquo;d had.
-                </em>
-              </h1>
+              <p>
+                The Nile River is the longest river in the world. It sustained entire civilizations because it showed up,
+                consistently, with life-giving purpose. NILE GrowthWorks shows up for the business owner who&rsquo;s next.
+              </p>
             </div>
-          </RevealOnScroll>
+          </div>
+          <div>
+            <h3 className="t">GrowthWorks.</h3>
+            <p>
+              One deliberate word. Growth that works, and the real work it takes to make growth happen. No shortcuts, no
+              silver bullets.
+            </p>
+          </div>
         </div>
-      </section>
+      </Section>
 
-      {/* Brand Story */}
-      <BrandStory />
+      <Section tone="alt" label="Our values" title="Five lines we run every decision through.">
+        <ul className="ledger ledger-two">
+          {values.map((value) => (
+            <li key={value.name}>
+              <h3 className="t">{value.name}</h3>
+              <p>{value.description}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
-      {/* Founder Story */}
-      <FounderStory />
+      <Section label={partnership.label} title={partnership.title}>
+        <ul className="ledger ledger-two">
+          {partnership.paragraphs.map((item) => (
+            <li key={item.lead}>
+              <h3 className="t">{item.lead}</h3>
+              <p>{item.body}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
-      {/* Proof Strip */}
-      <ProofStrip />
-
-      {/* Values Grid */}
-      <ValuesGrid />
-
-      {/* Partnership Principles */}
-      <section className="py-16 md:py-32 bg-navy">
-        <div className="container-x">
-          <RevealOnScroll>
-            <SectionHeading
-              eyebrow={partnership.eyebrow}
-              title={partnership.title}
-            />
-
-            <div className="space-y-8 max-w-4xl">
-              {partnership.paragraphs.map((item, idx) => (
-                <p
-                  key={idx}
-                  className="text-body text-fog max-w-2xl leading-relaxed"
-                >
-                  <strong className={`font-semibold mr-2 ${idx % 2 === 0 ? 'text-mist' : 'text-teal'}`}>
-                    {item.lead}
-                  </strong>
-                  {item.body}
-                </p>
-              ))}
-            </div>
-          </RevealOnScroll>
-        </div>
-      </section>
-
-      {/* Final CTA */}
-      <FinalCTA />
+      <BookCta />
     </>
   )
 }

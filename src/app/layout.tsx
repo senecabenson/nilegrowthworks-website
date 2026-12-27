@@ -1,27 +1,25 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Plus_Jakarta_Sans, Fraunces } from 'next/font/google'
 import './globals.css'
-import GrainOverlay from '@/components/ui/GrainOverlay'
 import { PageShell } from '@/components/layout/PageShell'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { buildOrganizationSchema, buildWebsiteSchema } from '@/lib/schema'
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800'],
   variable: '--font-jakarta',
 })
 const fraunces = Fraunces({
   subsets: ['latin'],
   style: ['normal', 'italic'],
-  axes: ['SOFT', 'WONK', 'opsz'],
+  axes: ['opsz'],
   variable: '--font-fraunces',
 })
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://nilegrowthworks.com'),
-  title: 'NILE GrowthWorks | Revenue Operations & Automation for Service Businesses',
-  description: 'We find where your revenue is leaking. Then we build the systems that stop it. Revenue operations and automation for service businesses doing $500K–$5M.',
+  title: 'Revenue Operations for San Diego Service Businesses | NILE',
+  description: 'NILE GrowthWorks finds where a service business leaks revenue, then builds the systems that stop it. Start with a $500 diagnostic. San Diego, CA.',
   keywords: ['revenue operations', 'automation', 'service business', 'San Diego', 'RevOps', 'CRM', 'lead follow-up'],
   alternates: {
     canonical: '/',
@@ -39,7 +37,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'NILE GrowthWorks | Revenue Operations & Automation',
-    description: 'Revenue operations and automation for San Diego service businesses doing $500K–$5M. We find the leak. We build the system. We keep it running.',
+    description: 'Revenue operations and automation for San Diego service businesses doing $500K to $5M. We find the leak. We build the system. We keep it running.',
     type: 'website',
     url: 'https://nilegrowthworks.com',
     siteName: 'NILE GrowthWorks',
@@ -47,17 +45,23 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'NILE GrowthWorks | Revenue Operations & Automation',
-    description: 'Revenue operations and automation for San Diego service businesses doing $500K–$5M.',
+    description: 'Revenue operations and automation for San Diego service businesses doing $500K to $5M.',
   },
+}
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f0f1f2' },
+    { media: '(prefers-color-scheme: dark)', color: '#141414' },
+  ],
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${jakarta.variable} ${fraunces.variable}`}>
-      <body className="bg-ink text-mist font-sans antialiased selection:bg-ember selection:text-ink">
+      <body className="antialiased selection:bg-ember selection:text-ink">
         <JsonLd data={buildOrganizationSchema()} />
         <JsonLd data={buildWebsiteSchema()} />
-        <GrainOverlay />
         <PageShell>{children}</PageShell>
       </body>
     </html>

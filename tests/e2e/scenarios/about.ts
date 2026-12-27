@@ -65,7 +65,7 @@ export async function run(stagehand: InstanceType<typeof Stagehand>): Promise<{ 
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
   await page.waitForTimeout(500)
   const finalText = await page.evaluate(() => document.body.innerText)
-  if (!finalText.includes('revenue is leaking') && !finalText.includes('Book a Diagnostic')) {
+  if (!finalText.includes('revenue is leaking') && !finalText.includes('Book the Diagnostic')) {
     failures.push('FinalCTA not found on about page')
   }
 
@@ -75,18 +75,13 @@ export async function run(stagehand: InstanceType<typeof Stagehand>): Promise<{ 
     failures.push(`Founder paragraph 1 not found (looking for: "${para1Prefix}")`)
   }
 
-  // ── 7. Proof stats ────────────────────────────────────────────────────────
+  // ── 7. Receipts ───────────────────────────────────────────────────────────
   let missingStatCount = 0
-  for (const stat of siteContent.about.proof.stats) {
-    // Check simplified value — handle → character
-    const statVal = stat.value.replace(/→/g, '→').trim()
-    const prefix = statVal.slice(0, 4)
-    if (!fullPageText.includes(prefix)) {
-      missingStatCount++
-    }
+  for (const receipt of siteContent.receipts) {
+    if (!fullPageText.includes(receipt.big)) missingStatCount++
   }
-  if (missingStatCount > 2) {
-    failures.push(`${missingStatCount}/${siteContent.about.proof.stats.length} proof stats missing from about page`)
+  if (missingStatCount > 0) {
+    failures.push(`${missingStatCount}/${siteContent.receipts.length} receipts missing from about page`)
   }
 
   // ── 8. AI-enhanced extraction (optional) ─────────────────────────────────

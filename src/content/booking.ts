@@ -2,7 +2,8 @@
  * Everything about booking that changes lives here. Edit this file, nothing else.
  *
  * preview       true = the contact form sends nothing and the booking button is a marked
- *               placeholder. Set to false at launch.
+ *               placeholder. next.config.mjs turns it on for every Vercel preview and off
+ *               for the live site, so there is nothing to flip at launch.
  * priceLabel    The diagnostic price everywhere on the site.
  * minPrice/max  Used by search engines. Keep them in step with priceLabel.
  * formEndpoint  Where the contact form posts to (JSON). Empty = it opens an email
@@ -20,8 +21,7 @@
  *               'agreed' = shown as a promise. 'off' = not shown.
  * answersField  Identifier of the one Cal.com booking question that receives the setup
  *               answers. See src/content/intake.ts for how that works.
- * videoUrl      Short video on why the setup questions matter. Empty = marked spot in
- *               preview, nothing at all once live.
+ * videoUrl      Short video on why the setup questions matter. Empty = nothing shows.
  *
  * These values ship to the browser. Never put a secret key here.
  */
@@ -41,7 +41,7 @@ export const booking: {
   refundRule: 'suggested' | 'agreed' | 'off'
   privacyUpdated: string
 } = {
-  preview: true,
+  preview: process.env.NEXT_PUBLIC_SITE_PREVIEW === '1',
   priceLabel: '$500',
   minPrice: 500,
   maxPrice: 500,
@@ -96,45 +96,39 @@ export const showRefundRules =
   booking.chargeAt === 'booking' && (booking.refundRule === 'agreed' || (booking.refundRule === 'suggested' && booking.preview))
 
 export const bookPage = {
-  eyebrow: 'REVENUE LEAK DIAGNOSTIC · SAN DIEGO',
+  eyebrow: 'Revenue Leak Diagnostic · San Diego',
   title: 'Book your',
   titleAccent: 'Revenue Leak Diagnostic.',
   intro: 'Find out where your service business loses revenue, what each leak costs, and which one to fix first. You get a live working session by video, an audit of your real numbers, and a written report.',
   steps: [
     {
-      number: '01',
       title: 'Answer the setup questions',
       body: 'Tap through a few questions about your business and where your numbers live. We read your answers before the call.',
     },
     {
-      number: '02',
       title: paysAtBooking ? 'Pick a time and pay' : 'Pick a time',
       body: paysAtBooking
         ? `Choose an open slot and pay ${booking.priceLabel} online. That covers the call, the audit and the report.`
         : 'Choose an open slot for your call. You pay nothing to book it.',
     },
     {
-      number: '03',
       title: 'Walk us through it live',
       body: `This is a live working session by video, and it runs ${booking.sessionLength}. You share your screen, we follow one lead from first contact to final payment, and we agree on what we need to see.`,
     },
     {
-      number: '04',
       title: 'We run the audit',
       body: paysAtBooking
         ? 'After the call, we go through your numbers and price each leak. This starts once we have access to what we agreed on.'
         : `If the audit fits, you pay ${booking.priceLabel} and share access to what we agreed on. Then we go through your numbers and price each leak.`,
     },
     {
-      number: '05',
       title: 'Read your report',
       body: 'Your top three leaks, the cost of each one, and what to fix first. Yours to keep.',
     },
   ],
   intake: {
-    eyebrow: 'BEFORE THE CALL',
+    eyebrow: 'Before the call',
     title: 'Where does your data live?',
-    titleAccent: 'live?',
     description:
       'Most of the setup questions come down to that. You tap the answer and tell us the name of the tool, nothing more. "Paper or in my head" is one of the choices.',
     ready:
@@ -188,7 +182,7 @@ export const bookPage = {
 }
 
 export const contactPage = {
-  eyebrow: 'CONTACT · SAN DIEGO',
+  eyebrow: 'Contact · San Diego',
   title: 'Talk to',
   titleAccent: 'a person.',
   intro:
@@ -196,7 +190,7 @@ export const contactPage = {
 }
 
 export const privacyPage = {
-  eyebrow: 'PRIVACY',
+  eyebrow: 'Privacy',
   title: 'What we collect,',
   titleAccent: 'and why.',
   intro:

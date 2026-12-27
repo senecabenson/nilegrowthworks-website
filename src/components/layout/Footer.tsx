@@ -1,95 +1,61 @@
 import Link from 'next/link'
-import { Mail } from 'lucide-react'
 import { siteContent } from '@/content/site'
 import { servicePages } from '@/content/services-data'
 
 export function Footer() {
+  const { footer, organization } = siteContent
+
   return (
-    <footer className="border-t border-mist/10 bg-ink">
-      <div className="container-x pt-16 md:pt-32 pb-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-16">
-          {/* Column 1: tagline + copyright */}
+    <footer className="site-foot">
+      <div className="wrap">
+        <div className="grid gap-9 md:grid-cols-[2.2fr_1fr_1.4fr_1.4fr]">
           <div>
-            <p className="font-display text-h2 italic text-ember leading-tight">
-              {siteContent.footer.tagline}
-            </p>
-            <p className="text-xs text-slate mt-8">{siteContent.footer.copyright}</p>
+            <p className="tag">{footer.tagline}</p>
+            <p className="mt-4 max-w-sm text-muted">{footer.about}</p>
           </div>
-
-          {/* Column 2: contact */}
-          <div className="flex flex-col gap-2">
-            <a
-              href={`mailto:${siteContent.footer.email}`}
-              className="text-[14px] text-fog hover:text-teal transition-colors"
-            >
-              {siteContent.footer.email}
-            </a>
-            <span className="text-[14px] text-slate">{siteContent.footer.location}</span>
-            <Link
-              href="/contact"
-              className="mt-4 text-[14px] text-fog hover:text-mist transition-colors w-fit"
-            >
-              Contact
-            </Link>
-            <Link
-              href="/privacy"
-              className="text-[14px] text-fog hover:text-mist transition-colors w-fit"
-            >
-              Privacy
-            </Link>
+          <div>
+            <h2>Site</h2>
+            <ul>
+              {footer.links.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href}>{link.label}</Link>
+                </li>
+              ))}
+            </ul>
           </div>
-
-          {/* Column 3: nav links + email icon */}
-          <div className="flex flex-col gap-4">
-            {siteContent.nav.links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-sm font-sans uppercase tracking-[0.15em] text-slate hover:text-mist transition-colors border-b-[1.5px] border-transparent hover:border-ember transition-all duration-300 pb-0.5 w-fit"
-              >
-                {link.label}
-              </Link>
-            ))}
-            <div className="mt-4">
-              <a
-                href={`mailto:${siteContent.footer.email}`}
-                aria-label="Email NILE GrowthWorks"
-                className="text-slate hover:text-ember transition-colors"
-              >
-                <Mail size={20} />
-              </a>
-              <div className="mt-6 h-px w-12 bg-gradient-to-r from-teal/40 to-transparent" />
-            </div>
+          <div>
+            <h2>Diagnostic by trade</h2>
+            <ul>
+              {servicePages.map((page) => (
+                <li key={page.slug}>
+                  <Link href={`/services/${page.slug}`}>{page.vertical}</Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/client-admin-autopilot">Client Admin Autopilot</Link>
+              </li>
+            </ul>
           </div>
-
-          {/* Column 4: diagnostic by vertical */}
-          <div className="flex flex-col gap-4">
-            <p className="text-xs uppercase tracking-[0.15em] text-slate">Diagnostic by industry</p>
-            {servicePages.map((page) => (
-              <Link
-                key={page.slug}
-                href={`/services/${page.slug}`}
-                className="text-sm text-fog hover:text-mist transition-colors w-fit"
-              >
-                {page.vertical}
-              </Link>
-            ))}
-            <Link
-              href="/blog"
-              className="text-sm text-fog hover:text-mist transition-colors w-fit mt-2"
-            >
-              Blog
-            </Link>
-            <Link
-              href="/client-admin-autopilot"
-              className="text-sm text-fog hover:text-mist transition-colors w-fit"
-            >
-              Client Admin Autopilot
-            </Link>
+          <div>
+            <h2>Contact</h2>
+            <ul>
+              <li>
+                <a href={`mailto:${organization.email}`} className="break-words">
+                  {organization.email}
+                </a>
+              </li>
+              <li>
+                <Link href="/contact">Send a note</Link>
+              </li>
+              <li>
+                <Link href="/privacy">Privacy</Link>
+              </li>
+              <li className="py-2">{footer.location}</li>
+            </ul>
           </div>
         </div>
+        <p className="mt-10 border-t border-rule pt-5 text-sm text-muted">{footer.copyright}</p>
       </div>
     </footer>
   )
 }
-

@@ -63,7 +63,7 @@ export async function run(stagehand: InstanceType<typeof Stagehand>): Promise<{ 
 
   const homeClicked = await page.evaluate(() => {
     const links = Array.from(document.querySelectorAll('nav a, header a'))
-    const link = links.find((l) => l.textContent?.trim() === 'Home')
+    const link = links.find((l) => l.getAttribute('href') === '/')
     if (link) {
       (link as HTMLAnchorElement).click()
       return true
@@ -97,60 +97,47 @@ export async function run(stagehand: InstanceType<typeof Stagehand>): Promise<{ 
 
   if (!navCtaHref) {
     failures.push('Nav "Start a Diagnostic" CTA not found')
-  } else if (!navCtaHref.includes('#diagnostic') && !navCtaHref.includes('mailto:')) {
-    failures.push(`Nav CTA href unexpected (expected #diagnostic or mailto): ${navCtaHref}`)
+  } else if (navCtaHref !== '/book') {
+    failures.push(`Nav CTA href unexpected (expected /book): ${navCtaHref}`)
   }
 
   // ── 3. Hero CTAs ──────────────────────────────────────────────────────────
   const heroPrimaryHref = await page.evaluate(() => {
     const links = Array.from(document.querySelectorAll('a'))
     const cta = links.find((l) =>
-      l.textContent?.includes('$500 Diagnostic') ||
-      (l.textContent?.includes('Start the') && l.textContent?.includes('Diagnostic'))
+      l.textContent?.includes('Book the Diagnostic · $500')
     )
     return cta ? cta.getAttribute('href') : null
   })
 
   if (!heroPrimaryHref) {
     failures.push('Hero primary CTA not found')
-  } else if (!heroPrimaryHref.includes('mailto:senecacbenson@gmail.com')) {
-    failures.push(`Hero primary CTA doesn't link to mailto: ${heroPrimaryHref}`)
+  } else if (heroPrimaryHref !== '/book') {
+    failures.push(`Hero primary CTA doesn't link to /book: ${heroPrimaryHref}`)
   }
 
   const heroSecondaryHref = await page.evaluate(() => {
     const links = Array.from(document.querySelectorAll('a'))
-    const cta = links.find((l) => l.textContent?.trim().includes('See how we work'))
+    const cta = links.find((l) => l.textContent?.trim().includes('See all three ways'))
     return cta ? cta.getAttribute('href') : null
   })
 
   if (!heroSecondaryHref) {
-    failures.push('Hero secondary CTA "See how we work" not found')
-  } else if (!heroSecondaryHref.includes('/services')) {
+    failures.push('Hero secondary CTA "See all three ways" not found')
+  } else if (heroSecondaryHref !== '#rates') {
     failures.push(`Hero secondary CTA unexpected href: ${heroSecondaryHref}`)
   }
 
-  // ── 4. FinalCTA on every page ─────────────────────────────────────────────
+  // ── 4. Booking slip on every page ─────────────────────────────────────────────
   for (const pagePath of ['/', '/services', '/about']) {
     await page.goto(`${BASE_URL}${pagePath}`, { waitUntil: 'load' })
     await page.waitForTimeout(1000)
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
     await page.waitForTimeout(500)
 
-    const finalCtaHref = await page.evaluate(() => {
-      const links = Array.from(document.querySelectorAll('a[href*="Revenue Leak Diagnostic"], a[href*="Revenue%20Leak%20Diagnostic"]'))
-      if (links.length > 0) return (links[0] as HTMLAnchorElement).getAttribute('href')
-
-      // Also check decoded href
-      const allLinks = Array.from(document.querySelectorAll('a[href^="mailto:"]'))
-      for (const l of allLinks) {
-        const href = decodeURIComponent((l as HTMLAnchorElement).getAttribute('href') || '')
-        if (href.includes('Revenue Leak Diagnostic')) return (l as HTMLAnchorElement).getAttribute('href')
-      }
-      return null
-    })
-
-    if (!finalCtaHref) {
-      failures.push(`FinalCTA on ${pagePath}: no mailto link with "Revenue Leak Diagnostic"`)
+    const hasSlip = await page.evaluate(() => !!document.querySelector('.slip a[href="/book"]'))
+    if (!hasSlip) {
+      failures.push(`Booking slip on ${pagePath}: no link to /book`)
     }
 
     // 404 check

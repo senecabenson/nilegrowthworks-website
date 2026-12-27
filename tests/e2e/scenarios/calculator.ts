@@ -1,6 +1,6 @@
 import { type Stagehand } from '@browserbasehq/stagehand'
 import { z } from 'zod'
-import { siteContent } from '../../../src/content/site'
+import { presets } from '../../../src/content/calculator'
 
 const BASE_URL = 'http://localhost:3000'
 const HAS_AI = !!process.env.ANTHROPIC_API_KEY
@@ -27,7 +27,7 @@ export async function run(stagehand: InstanceType<typeof Stagehand>): Promise<{ 
   await page.evaluate(function() {
     var els = document.querySelectorAll('*')
     for (var i = 0; i < els.length; i++) {
-      if (els[i].textContent && els[i].textContent.trim() === 'SEE YOUR NUMBERS') {
+      if (els[i].textContent && els[i].textContent.trim() === 'Statement of revenue not collected') {
         els[i].scrollIntoView({ block: 'center' })
         return
       }
@@ -97,14 +97,14 @@ export async function run(stagehand: InstanceType<typeof Stagehand>): Promise<{ 
   }
 
   // Verify HVAC preset
-  const hvacPreset = siteContent.calculator.presets['HVAC & Plumbing']
+  const hvacPreset = presets['HVAC & Plumbing']
   const sliderVals = await page.evaluate(function() {
     var sliders = Array.from(document.querySelectorAll('input[type="range"]'))
     return sliders.map(function(s) { return parseFloat((s as HTMLInputElement).value) })
   })
   if (sliderVals.length >= 2) {
-    if (Math.abs(sliderVals[0] - hvacPreset.avgTicket) > 100) {
-      failures.push('HVAC preset: avgTicket expected ~' + hvacPreset.avgTicket + ', got ' + sliderVals[0])
+    if (Math.abs(sliderVals[0] - hvacPreset.ticket) > 100) {
+      failures.push('HVAC preset: avgTicket expected ~' + hvacPreset.ticket + ', got ' + sliderVals[0])
     }
   }
 
@@ -164,31 +164,20 @@ export async function run(stagehand: InstanceType<typeof Stagehand>): Promise<{ 
     }
   }
 
-  // ── 6. CTA href ───────────────────────────────────────────────────────────
-  const ctaHref = await page.evaluate(function() {
-    var links = Array.from(document.querySelectorAll('a'))
-    for (var i = 0; i < links.length; i++) {
-      var href = links[i].getAttribute('href') || ''
-      if (href.indexOf('mailto:') === 0 &&
-          (href.indexOf('senecacbenson') !== -1 || href.indexOf('Revenue') !== -1)) {
-        return href
-      }
-    }
-    // Fallback: any mailto
-    var allMailto = Array.from(document.querySelectorAll('a[href^="mailto:"]'))
-    return allMailto.length > 0 ? allMailto[0].getAttribute('href') : null
+  // ── 6. The booking slip carries the same estimate, and links to /book ─────
+  const slip = await page.evaluate(function() {
+    var link = Array.from(document.querySelectorAll('.slip a')).find(function(a) {
+      return a.getAttribute('href') === '/book'
+    })
+    var box = document.querySelector('.slip') as HTMLElement | null
+    return { hasLink: !!link, text: box ? box.innerText : '' }
   })
 
-  if (!ctaHref) {
-    failures.push('No mailto CTA found on calculator page')
-  } else {
-    var decoded = decodeURIComponent(ctaHref)
-    if (decoded.indexOf('senecacbenson@gmail.com') === -1) {
-      failures.push('Calculator CTA missing correct email: ' + ctaHref.slice(0, 100))
-    }
-    if (decoded.toLowerCase().indexOf('revenue') === -1 && decoded.toLowerCase().indexOf('diagnostic') === -1) {
-      failures.push('Calculator CTA missing "Revenue Leak Diagnostic" in subject: ' + ctaHref.slice(0, 120))
-    }
+  if (!slip.hasLink) {
+    failures.push('Booking slip has no link to /book')
+  }
+  if (slip.text.indexOf('$' + Math.round(expected.totalMonthly).toLocaleString('en-US')) === -1) {
+    failures.push('Booking slip does not show the estimate from the statement: ' + slip.text.slice(0, 120))
   }
 
   // ── 7. AI-enhanced verification (optional) ────────────────────────────────

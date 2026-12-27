@@ -5,6 +5,14 @@ import { booking } from '@/content/booking'
 
 const SITE_URL = 'https://nilegrowthworks.com'
 
+const PERSON = {
+  '@type': 'Person',
+  '@id': `${SITE_URL}/about/#seneca-benson`,
+  name: siteContent.organization.founder,
+  jobTitle: 'Founder',
+  url: `${SITE_URL}/about`,
+}
+
 /** Drops keys whose value is an empty string, empty array, or undefined. */
 function omitEmpty<T extends Record<string, unknown>>(obj: T): Partial<T> {
   const out: Partial<T> = {}
@@ -30,10 +38,7 @@ export function buildOrganizationSchema() {
     url: SITE_URL,
     email: org.email,
     telephone: org.telephone,
-    founder: {
-      '@type': 'Person',
-      name: org.founder,
-    },
+    founder: PERSON,
     address: omitEmpty({
       '@type': 'PostalAddress',
       addressLocality: org.addressLocality,
@@ -42,6 +47,7 @@ export function buildOrganizationSchema() {
     }),
     areaServed: [...org.areaServed],
     sameAs: [...org.sameAs],
+    priceRange: '$500 to $5,000',
     knowsAbout: [
       'Revenue operations',
       'GoHighLevel',
@@ -89,11 +95,11 @@ export function buildServiceSchema() {
     provider: { '@id': `${SITE_URL}/#org` },
     areaServed: [...siteContent.organization.areaServed],
     description: siteContent.organization.description,
-    offers: tiers.map((tier) => ({
+    offers: tiers.map((tier, i) => ({
       '@type': 'Offer',
       name: tier.name,
-      price: tier.price,
       description: tier.blurb,
+      ...(i === 0 && { price: booking.minPrice, priceCurrency: 'USD', url: `${SITE_URL}/book` }),
     })),
   })
 }
@@ -157,6 +163,17 @@ export function buildBookingServiceSchema() {
   })
 }
 
+export function buildAboutSchema(updated: string) {
+  return omitEmpty({
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    url: `${SITE_URL}/about`,
+    dateModified: updated,
+    mainEntity: PERSON,
+    publisher: { '@id': `${SITE_URL}/#org` },
+  })
+}
+
 export function buildBlogPostingSchema(post: BlogPost) {
   const url = `${SITE_URL}/blog/${post.slug}`
 
@@ -169,10 +186,7 @@ export function buildBlogPostingSchema(post: BlogPost) {
     url,
     datePublished: post.publishedAt,
     dateModified: post.updatedAt,
-    author: {
-      '@type': 'Person',
-      name: siteContent.organization.founder,
-    },
+    author: PERSON,
     publisher: { '@id': `${SITE_URL}/#org` },
     mainEntityOfPage: url,
   })
