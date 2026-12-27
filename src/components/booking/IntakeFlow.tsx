@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/cn'
-import { booking, bookPage, refundRuleText } from '@/content/booking'
+import { booking, bookingOpen, bookPage, refundRuleText } from '@/content/booking'
 import {
   DETAIL_MAX,
   bookingLink,
@@ -273,11 +273,11 @@ export default function IntakeFlow() {
             {booking.chargeAt === 'booking' && booking.refundRule === 'agreed' && (
               <p className="mt-6 text-base text-fog leading-relaxed">{refundRuleText}</p>
             )}
-            {!booking.bookingUrl && (
+            {!bookingOpen && booking.preview && (
               <div className="mt-6 border border-teal/60 bg-teal/10 px-4 py-4 text-base text-mist">
                 <p>
-                  Placeholder. Once Cal.com is set up, the button below opens your calendar with these
-                  answers filled in. Nothing is booked, charged or sent yet. This is what you&apos;ll read
+                  Preview. Once Cal.com takes the payment, the button below opens your calendar with
+                  these answers filled in. Nothing is booked, charged or sent yet. This is what you&apos;ll read
                   before the call:
                 </p>
                 <pre className="mt-3 whitespace-pre-wrap break-words font-sans text-sm text-fog">
@@ -334,7 +334,7 @@ export default function IntakeFlow() {
               )}
               {step === REVIEW &&
                 !blocked &&
-                (booking.bookingUrl ? (
+                (bookingOpen ? (
                   <a href={bookingLink(answers)} className={primary}>
                     {booking.chargeAt === 'booking' ? 'Pick a time and pay' : 'Pick a time'}
                   </a>

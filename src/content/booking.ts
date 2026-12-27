@@ -9,6 +9,8 @@
  *               for the visitor to send.
  * bookingUrl    The Cal.com booking link. Cal.com takes the setup answers and the payment,
  *               and checks the calendars. Empty = no live button.
+ * paymentReady  Set to true once Cal.com charges the price on that link. Until then the
+ *               link takes free bookings, so the site keeps the button off.
  * chargeAt      'booking' = people pay when they pick a time.
  *               'after-call' = they pay after the discovery call, before the audit.
  *               The steps, FAQ and button copy on /book all follow this.
@@ -29,6 +31,7 @@ export const booking: {
   sessionLength: string
   formEndpoint: string
   bookingUrl: string
+  paymentReady: boolean
   videoUrl: string
   answersField: string
   chargeAt: 'booking' | 'after-call'
@@ -41,13 +44,18 @@ export const booking: {
   maxPrice: 500,
   sessionLength: '60 to 90 minutes',
   formEndpoint: '',
-  bookingUrl: '',
+  bookingUrl: 'https://cal.com/nilegrowthworks/revenue-leak-diagnostic',
+  paymentReady: false,
   videoUrl: '',
   answersField: 'setup-answers',
   chargeAt: 'booking',
   refundRule: 'agreed',
   privacyUpdated: 'December 26, 2026',
 }
+
+/** The booking button works only when the site is live and the link takes payment. */
+export const bookingOpen =
+  !booking.preview && !!booking.bookingUrl && (booking.paymentReady || booking.chargeAt !== 'booking')
 
 /** One price only when min and max match. The copy adapts to it. */
 export const isFlatPrice = booking.minPrice === booking.maxPrice

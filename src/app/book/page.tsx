@@ -6,7 +6,7 @@ import FaqBlock from '@/components/services/FaqBlock'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { buildBookingServiceSchema, buildBreadcrumbSchema } from '@/lib/schema'
 import { siteContent } from '@/content/site'
-import { booking, bookPage, isFlatPrice, refundRuleText } from '@/content/booking'
+import { booking, bookingOpen, bookPage, isFlatPrice, refundRuleText } from '@/content/booking'
 import { intakeQuestions } from '@/content/intake'
 
 const breadcrumb = buildBreadcrumbSchema([
@@ -78,7 +78,7 @@ export default function BookPage() {
                   : `Answer the setup questions, mostly taps. Then choose a slot. You pay ${booking.priceLabel} after the call, and only if you want the audit.`}
               </p>
               <div className="mt-8">
-                {booking.bookingUrl || booking.preview ? (
+                {bookingOpen || booking.preview ? (
                   <MagneticButton href="/book/start" className="min-h-[52px]">
                     Start booking
                   </MagneticButton>

@@ -129,8 +129,11 @@ export const intakeQuestions: IntakeQuestion[] = [
   },
 ]
 
-/** Longest text a person can type in a detail box. Keeps the Cal.com link short enough to open. */
-export const DETAIL_MAX = 80
+/**
+ * Longest text a person can type in a detail box. The Cal.com question holds 1000 characters.
+ * At 60, the longest possible set of answers is 979. Recount if you add choices or questions.
+ */
+export const DETAIL_MAX = 60
 
 export type IntakeAnswers = Record<string, { picks: string[]; detail: string }>
 
